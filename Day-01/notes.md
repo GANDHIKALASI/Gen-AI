@@ -1,4 +1,16 @@
-# Day 01 Notes — History of AI & 180-Day Roadmap
+# Day 01 Notes — Intro to GenAI, LLMs & History of AI
+
+## My Day 1 Recap
+
+- **What Generative AI actually is:** Using AI to create new things from scratch — like generating images, writing text, or making up stories.
+- **What an LLM is:** The brain behind modern AI — essentially a giant word-prediction machine trained on massive amounts of data.
+  - *Example:* Using a model like **Gemini** or **GPT** as the LLM inside a chat app that can create pictures, run tasks, or talk to APIs — that whole setup is the **Generative AI application**.
+- **History of AI (Quick Recap):**
+  1. **Traditional AI:** Ran on strict, pre-written rules.
+  2. **Machine Learning & Deep Learning:** Trained systems using code and patterns from data.
+  3. **LLMs (Now):** Trained by feeding massive datasets to learn broad language, reasoning, and generation capabilities.
+
+---
 
 ## 10-Point History of AI Timeline (Path to LLMs)
 

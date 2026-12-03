@@ -11,25 +11,26 @@
 
 ## 📖 What I Studied
 
-- **180-Day GenAI Learning Roadmap:** Reviewed the 6-phase curriculum spanning 19 sections and 15 hands-on projects from Foundations & Prompting through RAG, Agents, Evaluation, Observability, MCP, Security, Cost Optimization, and Production Deployment.
-- **Daily Execution System:** Set up the 90-minute daily cadence (`30 min` learn, `45 min` build, `15 min` notes) with Saturday project/revision days and Sunday catch-up days.
-- **History of AI:** Traced the evolution of Artificial Intelligence from symbolic AI and the Turing Test to Deep Learning, Transformers, and modern Large Language Models (LLMs).
+- **What Generative AI Is:** Using AI to create new content from scratch — generating images, writing text, or making up stories.
+- **LLMs vs. GenAI Applications:** Learned that an LLM (like Gemini or GPT) is the core "brain" — a giant word-prediction machine trained on massive data — while a Generative AI application is the full setup around it (chat app, image creation, task execution, API integrations).
+- **History of AI:** Traced how AI evolved from traditional rule-based systems → Machine Learning & Deep Learning (learning patterns from data) → modern LLMs trained on massive datasets.
+- **180-Day Roadmap:** Reviewed the 6-phase plan across 19 sections and 15 projects.
 
 ---
 
 ## 🔑 Key Points
 
-1. **Symbolic AI → Machine Learning → Deep Learning → GenAI:** AI progressed from hand-crafted rules (1950s–1980s) to statistical learning from data, multi-layer neural networks, and finally generative foundation models.
-2. **The Transformer Inflection Point (2017):** *"Attention Is All You Need"* replaced sequential RNNs with self-attention, enabling massive parallelization and scaling.
-3. **Scaling Laws & Pre-training:** Scaling parameters, data, and compute led to emergent capabilities (in-context learning, reasoning, instruction following).
-4. **RLHF & Alignment:** Supervised Fine-Tuning (SFT) + Reinforcement Learning from Human Feedback (RLHF) turned raw next-token predictors into helpful assistants.
+1. **Generative AI** creates new outputs (text, images, stories) from scratch rather than only classifying or following static rules.
+2. **LLM = The Brain:** A Large Language Model is a giant next-word prediction machine trained on massive datasets.
+3. **LLM vs. GenAI App:** Gemini/GPT is the underlying model; wrapping it in a chat UI with image generation, task automation, and API calls makes it a complete Generative AI application.
+4. **Evolution of AI:** Traditional AI (strict pre-written rules) → Machine Learning & Deep Learning (code + pattern learning) → LLMs (massive-dataset pre-training).
 
 ---
 
 ## 🛠️ What I Built / Made
 
 - Initialized the `Gen-AI` GitHub repository structure (`README.md`, `PLAN.md`, `Day-01/`).
-- Created a structured **10-point History of AI timeline** leading up to modern LLMs in [notes.md](./notes.md).
+- Documented my Day 1 recap and a **10-point History of AI timeline** in [notes.md](./notes.md).
 
 ---
 
@@ -37,13 +38,13 @@
 
 - `code/` — Reserved for code experiments (`.gitkeep`).
 - `output/` — Reserved for outputs/artifacts (`.gitkeep`).
-- See [notes.md](./notes.md) for the 10-point AI milestone timeline.
+- See [notes.md](./notes.md) for the Day 1 recap and 10-point AI milestone timeline.
 
 ---
 
 ## ❓ Doubts
 
-- None for Day 01. (Will explore exact token/API pricing differences in Section 1, Days 5–7.)
+- None for Day 01.
 
 ---
 
