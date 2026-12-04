@@ -1,0 +1,19 @@
+# Environment & Secrets (keep local only)
+.env
+.env.*
+*.pem
+*.key
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# OS & Editor
+.DS_Store
+Thumbs.db

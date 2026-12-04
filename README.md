@@ -41,7 +41,7 @@
 | Day | Date | Topic | Status |
 | :---: | :--- | :--- | :---: |
 | [Day-01](./Day-01/) | 03 Dec 2026 (Thu) | Course intro + learning roadmap — how this 180-day plan works + History of AI — key milestones to LLMs | ✅ Done |
-| [Day-02](./Day-02/) | 04 Dec 2026 (Fri) | AI vs ML vs Deep Learning vs Generative AI | ⬜ Pending |
+| [Day-02](./Day-02/) | 04 Dec 2026 (Fri) | AI vs ML vs Deep Learning vs Generative AI | ✅ Done |
 | [Day-03](./Day-03/) | 05 Dec 2026 (Sat) | Real-world GenAI use cases | ⬜ Pending |
 | [Day-04](./Day-04/) | 06 Dec 2026 (Sun) | Introduction to LLMs + types of LLMs | ⬜ Pending |
 | [Day-05](./Day-05/) | 07 Dec 2026 (Mon) | LLM families: GPT, Claude, Gemini | ⬜ Pending |
