@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **3 / 180** days completed (1.7%) |
+| **Progress** | **4 / 180** days completed (2.2%) |
 
 ---
 
@@ -43,7 +43,7 @@
 | [Day-01](./Day-01/) | 03 Dec 2026 (Thu) | Course intro + learning roadmap — how this 180-day plan works + History of AI — key milestones to LLMs | ✅ Done |
 | [Day-02](./Day-02/) | 04 Dec 2026 (Fri) | AI vs ML vs Deep Learning vs Generative AI | ✅ Done |
 | [Day-03](./Day-03/) | 05 Dec 2026 (Sat) | Real-world GenAI use cases | ✅ Done |
-| [Day-04](./Day-04/) | 06 Dec 2026 (Sun) | Introduction to LLMs + types of LLMs | ⬜ Pending |
+| [Day-04](./Day-04/) | 06 Dec 2026 (Sun) | Introduction to LLMs + types of LLMs | ✅ Done |
 | [Day-05](./Day-05/) | 07 Dec 2026 (Mon) | LLM families: GPT, Claude, Gemini | ⬜ Pending |
 | [Day-06](./Day-06/) | 08 Dec 2026 (Tue) | LLM families: Llama, Mistral, Qwen, Phi, Grok | ⬜ Pending |
 | [Day-07](./Day-07/) | 09 Dec 2026 (Wed) | Google Colab + LLM SDKs; first LLM API call | ⬜ Pending |
