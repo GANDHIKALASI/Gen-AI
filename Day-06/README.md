@@ -56,3 +56,15 @@
 ## ➡️ Next Day
 
 - **Day 7 (Wednesday, 9 Dec 2026):** *Google Colab + LLM SDKs; first LLM API call* — Run your first API call in Colab.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Open-Weight vs API-Only simple funda:**
+  - **Llama (Meta):** Open-weight ka king — bilkul popular default choice. Private company data ke saath apne server pe RAG ya chatbot banana ho toh Llama sabse zyada use hota hai.
+  - **Mistral:** Fast aur smart European model — iska `Mixtral` (MoE) architecture kam compute mein fast speed deta hai, aur `Codestral` coding ke liye mast hai.
+  - **Qwen (Alibaba):** Coding (`Qwen-Coder`) aur Math mein beast hai, aur Apache 2.0 license ki wajah se commercial projects mein bina tension ke use kar sakte ho.
+  - **Phi (Microsoft):** Chhota packet bada dhamaka! Sirf 3.8B–14B size mein bhi laptop ya mobile/edge device pe locally fast chal jaata hai.
+  - **Grok (xAI):** API-only model hai — live X (Twitter) trends aur real-time information ke saath fast responses ke liye best hai.
+- **Best Example:** Agar tumhe **apne laptop pe bina internet** ek coding helper chalana hai → **Phi** ya **Qwen-Coder 7B** (via Ollama) use karo; agar company ke private cloud pe heavy chatbot chahiye → **Llama 70B**; aur agar live social/news trends analyze karne hain → **Grok API**!
