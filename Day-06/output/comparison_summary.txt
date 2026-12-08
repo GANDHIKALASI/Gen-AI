@@ -1,0 +1,18 @@
+=== Day 06: LLM Families Summary ===
+- Llama (Meta) | Open-Weight | Llama Community License
+  Best use: Private RAG, fine-tuning, general self-hosted chatbots
+- Mistral (Mistral AI) | Open-Weight + API | Apache 2.0 (7B/8x7B) / Commercial API
+  Best use: Low-latency MoE serving, EU compliance, Codestral
+- Qwen (Alibaba) | Open-Weight | Apache 2.0 (most variants)
+  Best use: Coding (Qwen-Coder), math, multilingual enterprise apps
+- Phi (Microsoft) | Open-Weight | MIT
+  Best use: On-device / laptop / edge AI with small VRAM footprint
+- Grok (xAI) | API-Only | Proprietary API
+  Best use: Real-time X/web context & fast API chat workflows
+
+=== Scenario Recommendations ===
+* Offline laptop assistant on edge hardware -> Phi (Open-Weight, MIT)
+* Self-hosted coding & math copilot -> Qwen / Qwen-Coder (Open-Weight, Apache 2.0)
+* Private enterprise RAG chatbot -> Llama (Open-Weight, Default Ecosystem Choice)
+* Low-latency MoE API in Europe -> Mistral / Mixtral (Open-Weight + API)
+* Realtime social & news trend tracker -> Grok (API-Only)
