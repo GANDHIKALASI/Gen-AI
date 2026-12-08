@@ -68,3 +68,25 @@
   - **Phi (Microsoft):** Chhota packet bada dhamaka! Sirf 3.8B–14B size mein bhi laptop ya mobile/edge device pe locally fast chal jaata hai.
   - **Grok (xAI):** API-only model hai — live X (Twitter) trends aur real-time information ke saath fast responses ke liye best hai.
 - **Best Example:** Agar tumhe **apne laptop pe bina internet** ek coding helper chalana hai → **Phi** ya **Qwen-Coder 7B** (via Ollama) use karo; agar company ke private cloud pe heavy chatbot chahiye → **Llama 70B**; aur agar live social/news trends analyze karne hain → **Grok API**!
+
+---
+
+## 🖼️ Visual Badges & Live Flow
+
+![Meta Llama](https://img.shields.io/badge/Meta-Llama_Open_Weight-0467DF?style=for-the-badge&logo=meta&logoColor=white)
+![Mistral](https://img.shields.io/badge/Mistral_AI-Mixtral_%26_Codestral-F97316?style=for-the-badge)
+![Qwen](https://img.shields.io/badge/Alibaba-Qwen_Apache_2.0-FF6A00?style=for-the-badge)
+![Phi](https://img.shields.io/badge/Microsoft-Phi_SLM_MIT-00A4EF?style=for-the-badge&logo=microsoft&logoColor=white)
+![Grok](https://img.shields.io/badge/xAI-Grok_API_Only-111827?style=for-the-badge)
+
+```mermaid
+flowchart TD
+    REQ["🎯 Choose an LLM Family"] --> Q1{"Need Live X / Web<br/>API-Only?"}
+    Q1 -- "Yes" --> GROK["⚡ Grok (xAI)<br/>API-Only • Real-Time Context"]
+    Q1 -- "No (Open-Weight)" --> Q2{"Running on Laptop /<br/>Edge Device?"}
+    Q2 -- "Yes (Low RAM/VRAM)" --> PHI["📱 Phi-3 / Phi-4 (MIT)<br/>3.8B–14B • Fast Edge SLM"]
+    Q2 -- "No (Server / Cloud GPU)" --> Q3{"Primary Focus?"}
+    Q3 -- "Coding & Math" --> QWEN["💻 Qwen / Qwen-Coder<br/>Apache 2.0 • Top Math/Code"]
+    Q3 -- "Low-Latency MoE / EU" --> MISTRAL["🌪️ Mistral / Mixtral<br/>Fast MoE • Codestral"]
+    Q3 -- "General Private RAG" --> LLAMA["🦙 Llama 8B / 70B<br/>Largest Ecosystem & Tooling"]
+```
