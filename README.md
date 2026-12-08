@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **5 / 180** days completed (2.8%) |
+| **Progress** | **6 / 180** days completed (3.3%) |
 
 ---
 
@@ -45,7 +45,7 @@
 | [Day-03](./Day-03/) | 05 Dec 2026 (Sat) | Real-world GenAI use cases | ✅ Done |
 | [Day-04](./Day-04/) | 06 Dec 2026 (Sun) | Introduction to LLMs + types of LLMs | ✅ Done |
 | [Day-05](./Day-05/) | 07 Dec 2026 (Mon) | LLM families: GPT, Claude, Gemini | ✅ Done |
-| [Day-06](./Day-06/) | 08 Dec 2026 (Tue) | LLM families: Llama, Mistral, Qwen, Phi, Grok | ⬜ Pending |
+| [Day-06](./Day-06/) | 08 Dec 2026 (Tue) | LLM families: Llama, Mistral, Qwen, Phi, Grok | ✅ Done |
 | [Day-07](./Day-07/) | 09 Dec 2026 (Wed) | Google Colab + LLM SDKs; first LLM API call | ⬜ Pending |
 | [Day-08](./Day-08/) | 10 Dec 2026 (Thu) | What is a language model? How ChatGPT-like apps work + Next-token prediction + tokens & tokenization | ⬜ Pending |
 | [Day-09](./Day-09/) | 11 Dec 2026 (Fri) | Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length | ⬜ Pending |
