@@ -1,0 +1,5 @@
+=== Day 07: First LLM API Call ===
+[DRY-RUN (dry-run flag enabled)]
+Model   : gemini-2.5-flash
+Prompt  : Explain Generative AI in one crisp sentence.
+Response: Generative AI creates new text, code, images, or audio by learning patterns from massive datasets.
