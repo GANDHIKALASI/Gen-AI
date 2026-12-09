@@ -26,3 +26,33 @@
 | **OpenAI (GPT)** | `openai` | `OpenAI(api_key=...)` | `OPENAI_API_KEY` | `client.responses.create(...)` / `chat.completions.create(...)` |
 | **Anthropic (Claude)** | `anthropic` | `Anthropic(api_key=...)` | `ANTHROPIC_API_KEY` | `client.messages.create(...)` |
 | **Open-Weight (Local/Groq)** | `openai` / `groq` | `OpenAI(base_url=..., api_key=...)` | `GROQ_API_KEY` | OpenAI-compatible `chat.completions.create(...)` |
+
+---
+
+## 🔑 Key Points
+
+1. **SDKs Save Boilerplate:** Under the hood, every LLM SDK sends an HTTPS `POST` JSON request with your `Authorization` / `x-goog-api-key` header and parses the response object.
+2. **OpenAI-Compatible Standard:** Many providers (Groq, Together, Ollama, vLLM) support the `openai` Python SDK simply by changing `base_url` and `api_key`.
+3. **Never Hardcode API Keys:** Always use `.env` locally (ignored via `.gitignore`) or **Colab Secrets (`userdata.get`)** in notebooks.
+4. **Section 1 Complete!** Days 1–7 covered GenAI foundations, AI vs ML vs DL vs GenAI, real-world use cases, LLM types/families, and making the first API call.
+
+---
+
+## 💻 Code / Output
+
+- [code/first_llm_call.py](./code/first_llm_call.py) — Clean Python script demonstrating a first LLM API call using environment variables with a safe dry-run mode.
+- [code/first_llm_call_colab.ipynb](./code/first_llm_call_colab.ipynb) — Ready-to-run Google Colab notebook using `userdata` secrets and `google-genai`.
+- [output/api_call_trace.txt](./output/api_call_trace.txt) — Verified execution trace from running `first_llm_call.py`.
+- See [notes.md](./notes.md) for Colab setup, SDK snippets, and Section 1 wrap-up.
+
+---
+
+## ❓ Doubts
+
+- None for Day 07.
+
+---
+
+## ➡️ Next Day
+
+- **Day 8 (Thursday, 10 Dec 2026) — Section 2: LLM Deep Dive:** *What is a language model? How ChatGPT-like apps work + Next-token prediction + tokens & tokenization*.
