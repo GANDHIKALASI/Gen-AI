@@ -65,3 +65,27 @@
 - **LLM SDK kya hota hai?** SDK (Software Development Kit) ek ready-made Python library hai (`google-genai`, `openai`, `anthropic`) jo tumhare prompt ko API ke through model tak bhejti hai aur clean answer wapas laati hai — bina raw HTTP requests likhe.
 - **API Key Safety Rule:** Apni API key kabhi code mein paste mat karo! Local machine pe `.env` file mein rakho (jo `.gitignore` mein ho), aur Google Colab mein left sidebar ke **🔑 Secrets** (`userdata.get('GEMINI_API_KEY')`) mein save karo.
 - **Best Example:** Colab kholo → `!pip install google-genai` chalao → `userdata.get('GEMINI_API_KEY')` se client banao → `"Explain GenAI in 1 line"` bhejo → turant live AI response screen pe aa jaata hai!
+
+---
+
+## 🖼️ Visual Badges & Live Flow
+
+![Google Colab](https://img.shields.io/badge/Google_Colab-Notebook-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Python](https://img.shields.io/badge/Python-LLM_SDKs-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_GenAI-SDK-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-SDK-412991?style=for-the-badge&logo=openai&logoColor=white)
+
+```mermaid
+sequenceDiagram
+    participant U as 👤 Developer (Colab / Python)
+    participant S as 🔑 Secrets (.env / userdata)
+    participant SDK as 📦 LLM SDK (google-genai / openai)
+    participant API as ☁️ LLM API Server
+
+    U->>S: Load API Key safely
+    S-->>U: GEMINI_API_KEY / OPENAI_API_KEY
+    U->>SDK: client.models.generate_content(prompt)
+    SDK->>API: HTTPS POST (JSON + Auth Header)
+    API-->>SDK: Generated Text + Token Usage
+    SDK-->>U: Print response.text
+```
