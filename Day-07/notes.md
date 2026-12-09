@@ -18,3 +18,40 @@
 
 - Store keys in `.env` (already listed in `.gitignore` so it never reaches GitHub).
 - Load them in Python using `python-dotenv` or `os.environ.get("GEMINI_API_KEY")`.
+
+---
+
+## 3. First API Call Snippets (3 Major SDKs)
+
+### Google Gemini (`google-genai`)
+```python
+from google import genai
+
+client = genai.Client(api_key=api_key)
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents="Explain Generative AI in one crisp sentence."
+)
+print(response.text)
+```
+
+### OpenAI (`openai`)
+```python
+from openai import OpenAI
+
+client = OpenAI(api_key=api_key)
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": "Explain Generative AI in one crisp sentence."}]
+)
+print(response.choices[0].message.content)
+```
+
+---
+
+## 4. Section 1 Wrap-Up (Days 1–7)
+
+- Understood GenAI vs Traditional AI, ML, and Deep Learning.
+- Mapped 10 real-world GenAI use cases and picked 3 career focus areas.
+- Compared closed (`GPT`, `Claude`, `Gemini`) and open-weight/API (`Llama`, `Mistral`, `Qwen`, `Phi`, `Grok`) families.
+- Ready for **Section 2: LLM Deep Dive** starting Day 8!
