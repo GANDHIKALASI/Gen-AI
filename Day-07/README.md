@@ -56,3 +56,12 @@
 ## ➡️ Next Day
 
 - **Day 8 (Thursday, 10 Dec 2026) — Section 2: LLM Deep Dive:** *What is a language model? How ChatGPT-like apps work + Next-token prediction + tokens & tokenization*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Google Colab kya hai?** Browser mein chalne wala free Python notebook — bina kuch install kiye seedha code likho aur run karo.
+- **LLM SDK kya hota hai?** SDK (Software Development Kit) ek ready-made Python library hai (`google-genai`, `openai`, `anthropic`) jo tumhare prompt ko API ke through model tak bhejti hai aur clean answer wapas laati hai — bina raw HTTP requests likhe.
+- **API Key Safety Rule:** Apni API key kabhi code mein paste mat karo! Local machine pe `.env` file mein rakho (jo `.gitignore` mein ho), aur Google Colab mein left sidebar ke **🔑 Secrets** (`userdata.get('GEMINI_API_KEY')`) mein save karo.
+- **Best Example:** Colab kholo → `!pip install google-genai` chalao → `userdata.get('GEMINI_API_KEY')` se client banao → `"Explain GenAI in 1 line"` bhejo → turant live AI response screen pe aa jaata hai!
