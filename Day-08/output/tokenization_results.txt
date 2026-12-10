@@ -1,0 +1,26 @@
+=== Day 08: 5-Sentence Tokenization Report ===
+
+[1] Sentence : Hello world!
+    Engine   : subword-fallback
+    Stats    : 3 tokens | 2 words | 12 chars
+    Tokens   : ['Hello', ' world', '!']
+
+[2] Sentence : Generative AI predicts the next token.
+    Engine   : subword-fallback
+    Stats    : 10 tokens | 6 words | 38 chars
+    Tokens   : ['Gene', 'rati', 've', ' AI', ' pred', 'icts', ' the', ' next', ' token', '.']
+
+[3] Sentence : def add(a, b): return a + b
+    Engine   : subword-fallback
+    Stats    : 12 tokens | 7 words | 27 chars
+    Tokens   : ['def', ' add', '(', 'a', ',', ' b', ')', ':', ' return', ' a', ' +', ' b']
+
+[4] Sentence : Tokenization splits "unbelievable" into subwords.
+    Engine   : subword-fallback
+    Stats    : 13 tokens | 5 words | 49 chars
+    Tokens   : ['Toke', 'niza', 'tion', ' splits', ' "', 'unbe', 'liev', 'able', '"', ' into', ' subw', 'ords', '.']
+
+[5] Sentence : API cost = input_tokens + output_tokens 🚀
+    Engine   : subword-fallback
+    Stats    : 11 tokens | 7 words | 41 chars
+    Tokens   : ['API', ' cost', ' =', ' input', '_', 'tokens', ' +', ' output', '_', 'tokens', ' 🚀']
