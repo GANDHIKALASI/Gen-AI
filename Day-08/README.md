@@ -76,3 +76,21 @@
 - **ChatGPT app kaise chalta hai?** LLM ki khud ki koi memory nahi hoti (**stateless**). Jab tum `"Aur batao"` likhte ho, toh ChatGPT ka backend poori purani chat history + naya message ek saath LLM ko bhejta hai, aur model ek-ek token stream karke reply deta hai.
 - **Tokens aur Tokenization kya hai?** Model direct English words nahi padhta — woh text ko chhote-chhote pieces (**tokens**) mein todta hai (BPE method se). Jaise `"unbelievable"` ek word hai, par tokenizer usko `["un", "believ", "able"]` jaise 3 tokens mein tod sakta hai.
 - **Best Example:** Simple English mein `100 tokens ≈ 75 words`, par agar tum Python code ya emojis `🚀` bhejoge toh symbols ki wajah se **zyada tokens** lagte hain — isliye API bill aur context limit hamesha **tokens** mein count hoti hai!
+
+---
+
+## 🖼️ Visual Badges & Live Flow
+
+![LLM Deep Dive](https://img.shields.io/badge/Section_2-LLM_Deep_Dive-8B5CF6?style=for-the-badge)
+![Tokenization](https://img.shields.io/badge/Tokenization-BPE_Subwords-0EA5E9?style=for-the-badge)
+![Autoregressive](https://img.shields.io/badge/Generation-Next_Token_Prediction-10B981?style=for-the-badge)
+
+```mermaid
+flowchart LR
+    UI["💬 Chat UI<br/>User sends prompt"] --> API["⚙️ Backend API<br/>Attaches system + chat history"]
+    API --> TOK["✂️ Tokenizer (BPE)<br/>Text → Token IDs [15496, 995]"]
+    TOK --> LLM["🧠 LLM Forward Pass<br/>Predicts next token probabilities"]
+    LLM --> LOOP{"Stop Token<br/>Reached?"}
+    LOOP -- "No (append token)" --> LLM
+    LOOP -- "Yes (detokenize)" --> REPLY["📩 Stream Reply to UI"]
+```
