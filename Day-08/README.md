@@ -38,3 +38,32 @@
 | 3 | `def add(a, b): return a + b` | 6 | 27 | 12 | Code symbols `(`, `,`, `):`, `+` become separate tokens |
 | 4 | `Tokenization splits "unbelievable" into subwords.` | 5 | 49 | 11 | Long/prefixed words split (`un`, `believ`, `able`) |
 | 5 | `API cost = input_tokens + output_tokens 🚀` | 6 | 42 | 13 | Underscores, `=`, `+`, and emoji `🚀` add extra tokens |
+
+---
+
+## 🔑 Key Points
+
+1. **LLMs Are Stateless:** ChatGPT remembers your conversation only because the app resends the message history on every turn.
+2. **Next-Token Prediction:** Even complex reasoning emerges from predicting one token at a time conditioned on everything before it.
+3. **Why Subword Tokenization (BPE)?** Character tokens make sequences too long; whole-word tokens explode vocabulary size on typos/new words. Subwords balance both.
+4. **Tokens Drive Cost & Latency:** API billing and context limits are measured in **tokens**, not words — code, JSON, emojis, and non-English scripts use more tokens per word.
+
+---
+
+## 💻 Code / Output
+
+- [code/tokenizer_demo.py](./code/tokenizer_demo.py) — Python script that tokenizes 5 sample sentences (using `tiktoken` if installed, or a BPE-style subword estimator fallback) and reports token counts.
+- [output/tokenization_results.txt](./output/tokenization_results.txt) — Verified output from running `tokenizer_demo.py`.
+- See [notes.md](./notes.md) for deep-dive notes on autoregressive generation and BPE.
+
+---
+
+## ❓ Doubts
+
+- None for Day 08.
+
+---
+
+## ➡️ Next Day
+
+- **Day 9 (Friday, 11 Dec 2026):** *Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length*.
