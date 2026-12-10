@@ -18,3 +18,26 @@ Example prompt: `"The sky is"`
 3. Model predicts `<EOS>` (End of Sequence) → generation stops.
 
 Every reply — whether a 1-line answer or a 200-line Python script — is built **one token at a time** in this loop.
+
+---
+
+## 3. How ChatGPT-Like Apps Work (Stateless API)
+
+- An LLM API does **not** remember previous requests on its own.
+- The **application backend** maintains the `messages` list (`system`, `user`, `assistant`) in memory/DB and sends the full conversation context with every new request.
+- Responses are typically delivered via **SSE (Server-Sent Events)** streaming so users see tokens appear live.
+
+---
+
+## 4. Tokenization Approaches Compared
+
+| Approach | Example (`"playing"`) | Pros | Cons |
+| :--- | :--- | :--- | :--- |
+| **Character-level** | `['p','l','a','y','i','n','g']` | Tiny vocab, no OOV words | Very long sequences, slow |
+| **Word-level** | `['playing']` | Short sequences | Huge vocab, fails on typos/new words |
+| **Subword (BPE / Unigram)** | `['play', 'ing']` | Best balance of vocab size & sequence length | Uncommon words/code/emojis split into more tokens |
+
+### Rules of Thumb
+- `1 token ≈ 4 characters` in English (roughly `0.75 words`).
+- `100 tokens ≈ 75 words`.
+- Leading spaces are often part of the token (e.g. `" world"` ≠ `"world"`).
