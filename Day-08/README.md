@@ -67,3 +67,12 @@
 ## ➡️ Next Day
 
 - **Day 9 (Friday, 11 Dec 2026):** *Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Language Model kya karta hai?** Bilkul ek smart autocomplete ki tarah — pichle saare words dekh kar guess karta hai ki **agla sabse best token** kya aayega.
+- **ChatGPT app kaise chalta hai?** LLM ki khud ki koi memory nahi hoti (**stateless**). Jab tum `"Aur batao"` likhte ho, toh ChatGPT ka backend poori purani chat history + naya message ek saath LLM ko bhejta hai, aur model ek-ek token stream karke reply deta hai.
+- **Tokens aur Tokenization kya hai?** Model direct English words nahi padhta — woh text ko chhote-chhote pieces (**tokens**) mein todta hai (BPE method se). Jaise `"unbelievable"` ek word hai, par tokenizer usko `["un", "believ", "able"]` jaise 3 tokens mein tod sakta hai.
+- **Best Example:** Simple English mein `100 tokens ≈ 75 words`, par agar tum Python code ya emojis `🚀` bhejoge toh symbols ki wajah se **zyada tokens** lagte hain — isliye API bill aur context limit hamesha **tokens** mein count hoti hai!
