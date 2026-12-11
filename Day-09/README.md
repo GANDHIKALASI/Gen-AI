@@ -77,3 +77,21 @@
   - *Example:* `"king"` ke sabse paas `"queen"`, `"prince"`, `"monarch"` honge — `"coffee"` ya `"rocket"` door honge!
 - **Context Window kya hai?** Yeh LLM ki **working memory** (desk size) hai. Agar model ka context window `128K` tokens hai, toh `input + output` milakar `128K` ke andar hi rehna padega.
 - **Overflow hone par kya toot-ta hai?** Ya toh API error (`ContextLengthExceeded`) de deti hai, ya purane messages silently cut ho jaate hain aur model **shuru ke system instructions bhool jaata hai**!
+
+---
+
+## 🖼️ Visual Badges & Live Flow
+
+![Vocabulary](https://img.shields.io/badge/LLM_Vocab-50K_to_128K_Tokens-6366F1?style=for-the-badge)
+![Embeddings](https://img.shields.io/badge/Embeddings-Cosine_Similarity-0EA5E9?style=for-the-badge)
+![Context Window](https://img.shields.io/badge/Context_Window-Input_%2B_Output-10B981?style=for-the-badge)
+
+```mermaid
+flowchart LR
+    T["📝 Token: 'king'"] --> V["📖 Vocab Lookup<br/>Token ID: 11264"]
+    V --> E["🧭 Embedding Vector<br/>[0.92, 0.85, 0.12, ...]"]
+    E --> SIM["🔍 Nearest Neighbors<br/>queen (0.98), prince (0.96)"]
+    E --> CW{"📏 Context Window Check<br/>(Input + Output ≤ Limit?)"}
+    CW -- "Yes" --> OK["✅ Full Context Preserved"]
+    CW -- "No (Overflow)" --> ERR["❌ Error or Silent Truncation<br/>(System Rules Forgotten!)"]
+```
