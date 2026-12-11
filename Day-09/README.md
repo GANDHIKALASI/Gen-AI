@@ -67,3 +67,13 @@
 ## ➡️ Next Day
 
 - **Day 10 (Saturday, 12 Dec 2026):** *Transformer architecture — high-level overview* — Draw the encoder/decoder block diagram.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Vocabulary kya hai?** LLM ki ek giant dictionary (50K–128K+ tokens) jisme har token ka ek fixed number (Token ID) hota hai.
+- **Embeddings kya hote hain?** Token ID sirf ek roll number hai — usse meaning nahi pata chalta. **Embedding** har word/sentence ko ek numbers ki list (vector) mein badal deta hai taaki **similar meaning wale words ek dusre ke paas** aayein!
+  - *Example:* `"king"` ke sabse paas `"queen"`, `"prince"`, `"monarch"` honge — `"coffee"` ya `"rocket"` door honge!
+- **Context Window kya hai?** Yeh LLM ki **working memory** (desk size) hai. Agar model ka context window `128K` tokens hai, toh `input + output` milakar `128K` ke andar hi rehna padega.
+- **Overflow hone par kya toot-ta hai?** Ya toh API error (`ContextLengthExceeded`) de deti hai, ya purane messages silently cut ho jaate hain aur model **shuru ke system instructions bhool jaata hai**!
