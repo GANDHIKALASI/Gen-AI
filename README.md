@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **8 / 180** days completed (4.4%) |
+| **Progress** | **9 / 180** days completed (5.0%) |
 
 ---
 
@@ -48,7 +48,7 @@
 | [Day-06](./Day-06/) | 08 Dec 2026 (Tue) | LLM families: Llama, Mistral, Qwen, Phi, Grok | ✅ Done |
 | [Day-07](./Day-07/) | 09 Dec 2026 (Wed) | Google Colab + LLM SDKs; first LLM API call | ✅ Done |
 | [Day-08](./Day-08/) | 10 Dec 2026 (Thu) | What is a language model? How ChatGPT-like apps work + Next-token prediction + tokens & tokenization | ✅ Done |
-| [Day-09](./Day-09/) | 11 Dec 2026 (Fri) | Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length | ⬜ Pending |
+| [Day-09](./Day-09/) | 11 Dec 2026 (Fri) | Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length | ✅ Done |
 | [Day-10](./Day-10/) | 12 Dec 2026 (Sat) | Transformer architecture — high-level overview | ⬜ Pending |
 | [Day-11](./Day-11/) | 13 Dec 2026 (Sun) | Attention mechanism — intuition | ⬜ Pending |
 | [Day-12](./Day-12/) | 14 Dec 2026 (Mon) | Model parameters, weights & biases | ⬜ Pending |
