@@ -38,3 +38,32 @@
 | **Silent Truncation (Sliding Window)** | 150 / 128 | ⚠️ Drops oldest 22 tokens | Model forgets the early **system rules** or **user goal** |
 | **Strict API Limit** | 150 / 128 | ❌ `ContextLengthExceeded` | Request fails with HTTP 400 error until trimmed |
 | **Overstuffed Long Context** | 126 / 128 | ⚠️ Output cut off at 2 tokens | Reply truncates mid-sentence (`finish_reason = length`) |
+
+---
+
+## 🔑 Key Points
+
+1. **Vocabulary Size Trade-off:** Larger vocabularies represent text in fewer tokens (faster inference) but make the embedding matrix heavier.
+2. **Cosine Similarity Measures Meaning:** Two embeddings with cosine similarity near `1.0` share semantic meaning; near `0.0` are unrelated.
+3. **Context Window = Input + Output:** You cannot send 128K input tokens to a 128K model and still expect a 4K-token reply — input and output share the same budget.
+4. **"Lost in the Middle":** Even inside huge context windows (e.g., 1M tokens), models pay strongest attention to the start and end, and can miss details buried in the middle.
+
+---
+
+## 💻 Code / Output
+
+- [code/embeddings_and_context_demo.py](./code/embeddings_and_context_demo.py) — Zero-dependency Python script computing cosine similarity for 5 sample words and simulating context window overflow failure modes.
+- [output/day09_results.txt](./output/day09_results.txt) — Verified output from running `embeddings_and_context_demo.py`.
+- See [notes.md](./notes.md) for deep-dive intuition on embeddings, cosine similarity, and context budgets.
+
+---
+
+## ❓ Doubts
+
+- None for Day 09.
+
+---
+
+## ➡️ Next Day
+
+- **Day 10 (Saturday, 12 Dec 2026):** *Transformer architecture — high-level overview* — Draw the encoder/decoder block diagram.
