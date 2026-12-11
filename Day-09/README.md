@@ -7,3 +7,11 @@
 | **Section** | 2. LLM Deep Dive |
 | **Status** | ✅ Done |
 | **Daily Rule** | 90 mins (`30m` Learn + `45m` Build + `15m` Notes) |
+
+---
+
+## 📖 What I Studied
+
+- **Vocabulary in LLMs:** Every LLM has a fixed **vocabulary table** (typically 50,000 to 128,000+ subword tokens). Each token maps to a unique integer **Token ID**.
+- **Embeddings (Intuition & Examples):** Token IDs alone have no sense of similarity (`412` isn't "closer" to `413` than `9000`). An **embedding layer** converts each token/text into a dense vector of numbers (e.g., 768 or 1536 dimensions) where **similar meanings sit close together** in vector space.
+- **Context Window & Context Length:** The maximum number of tokens (`input + output`) an LLM can "see" at once (e.g., 8K, 128K, 1M–2M). Everything outside the context window is forgotten unless stored externally (like RAG or a database).
