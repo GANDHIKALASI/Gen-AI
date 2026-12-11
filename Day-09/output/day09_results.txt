@@ -1,0 +1,16 @@
+=== Part 1: Nearest Words for 5 Sample Words ===
+- king     -> monarch (0.9999), queen (0.9999), prince (0.9993)
+- coffee   -> espresso (0.9998), latte (0.9993), tea (0.9981)
+- python   -> javascript (0.9998), coding (0.9998), fastapi (0.9994)
+- doctor   -> hospital (1.0000), medicine (0.9999), nurse (0.9998)
+- rocket   -> spaceship (1.0000), orbit (0.9996), astronaut (0.9983)
+
+=== Part 2: Context Window Overflow Simulation ===
+
+Input tokens=58, Reserved output=32, Limit=128
+  [OK] Fits cleanly (90/128 tokens used).
+
+Input tokens=130, Reserved output=32, Limit=128
+  [OVERFLOW] Exceeded by 34 tokens (162/128)!
+  1) Strict API mode   -> ContextLengthExceededError (HTTP 400)
+  2) Truncation mode   -> Kept last 96 input tokens; system prompt lost=True
