@@ -81,3 +81,14 @@
 ## ➡️ Next Day
 
 - **Day 11 (Sunday, 13 Dec 2026):** *Attention mechanism — intuition* — Explain attention in plain words, with an example.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Transformer kya hai?** 2017 ka woh magic architecture jisne poora GenAI boom shuru kiya! Pehle ke RNN models ek-ek word karke slow padhte the, par Transformer **poora sentence ek saath** parallel mein process karta hai.
+- **Encoder vs Decoder simple farq:**
+  - **Encoder (Samajhne wala):** Poore sentence ko aage-peeche dono taraf se dekh kar meaning nikalta hai (jaise **BERT** — search aur classification ke liye best).
+  - **Decoder (Likhne wala):** Sirf pichle words dekh kar agla word predict karta hai (jaise **GPT, Claude, Gemini, Llama** — chat aur code generation ke liye best).
+  - **Encoder + Decoder:** Ek padhta hai, dusra translate/generate karta hai (jaise Google Translate / T5).
+- **Best Example:** Socho ek team mein **Attention** sab words ke beech connection dhoondhta hai (*"bank"* ka matlab river bank hai ya money bank?), aur **Feed-Forward Network (FFN)** har word ki samajh ko aur polish karke agle layer ko deta hai — aise 32 se 96+ layers upar jaate hain aur end mein `Softmax` agla best word choose karta hai!
