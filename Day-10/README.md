@@ -52,3 +52,32 @@
 | **Encoder-Only** | BERT, RoBERTa | Bidirectional (sees left + right context) | Embeddings, classification, NER, semantic search |
 | **Decoder-Only** | GPT, Claude, Gemini, Llama | Causal / Masked (sees only past tokens) | Text generation, chat, coding, reasoning, agents |
 | **Encoder–Decoder** | Original Transformer, T5, BART | Bidirectional Encoder + Causal/Cross Decoder | Machine translation, structured seq2seq |
+
+---
+
+## 🔑 Key Points
+
+1. **Parallel Processing:** Unlike RNNs that read one word at a time, Transformers process all input tokens in parallel during training.
+2. **Positional Encoding:** Because self-attention has no built-in word order, positional info (`sin/cos`, `RoPE`) is added so `"dog bites man"` ≠ `"man bites dog"`.
+3. **Residual Connections (`Add & Norm`):** Skip connections prevent vanishing gradients and keep deep 32–96+ layer Transformers trainable.
+4. **Decoder-Only Dominates LLMs:** Modern LLMs (`GPT`, `Claude`, `Gemini`, `Llama`) use stacked **Decoder-Only** blocks with causal masking for next-token prediction.
+
+---
+
+## 💻 Code / Output
+
+- [code/transformer_block_sim.py](./code/transformer_block_sim.py) — Python script tracing tensor shapes and data flow through a Transformer block (`Embedding + PosEnc → Self-Attention → Add & Norm → FFN → Logits`).
+- [output/transformer_trace.txt](./output/transformer_trace.txt) — Verified execution trace from running `transformer_block_sim.py`.
+- See [notes.md](./notes.md) for block-by-block breakdown and architecture notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 10. (Will dive deeper into Q, K, V attention math intuition on Day 11.)
+
+---
+
+## ➡️ Next Day
+
+- **Day 11 (Sunday, 13 Dec 2026):** *Attention mechanism — intuition* — Explain attention in plain words, with an example.
