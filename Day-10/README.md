@@ -92,3 +92,27 @@
   - **Decoder (Likhne wala):** Sirf pichle words dekh kar agla word predict karta hai (jaise **GPT, Claude, Gemini, Llama** — chat aur code generation ke liye best).
   - **Encoder + Decoder:** Ek padhta hai, dusra translate/generate karta hai (jaise Google Translate / T5).
 - **Best Example:** Socho ek team mein **Attention** sab words ke beech connection dhoondhta hai (*"bank"* ka matlab river bank hai ya money bank?), aur **Feed-Forward Network (FFN)** har word ki samajh ko aur polish karke agle layer ko deta hai — aise 32 se 96+ layers upar jaate hain aur end mein `Softmax` agla best word choose karta hai!
+
+---
+
+## 🖼️ Visual Badges & Live Flow
+
+![Transformer](https://img.shields.io/badge/Architecture-Transformer_2017-8B5CF6?style=for-the-badge)
+![DecoderOnly](https://img.shields.io/badge/Modern_LLMs-Decoder_Only-0EA5E9?style=for-the-badge)
+![Attention](https://img.shields.io/badge/Core-Self_Attention_%2B_FFN-10B981?style=for-the-badge)
+
+```mermaid
+flowchart TD
+    IN["📝 Input Tokens"] --> EMB["🧭 Input Embedding + Positional Encoding"]
+    EMB --> ENC_ATT["👁️ Encoder: Multi-Head Self-Attention"]
+    ENC_ATT --> ENC_NORM["➕ Add & LayerNorm"]
+    ENC_NORM --> ENC_FFN["⚙️ Feed-Forward Network (FFN)"]
+    ENC_FFN --> ENC_OUT["📦 Encoder Memory (K, V)"]
+
+    OUT_IN["📝 Output Tokens (Shifted)"] --> DEC_EMB["🧭 Output Embedding + Pos Encoding"]
+    DEC_EMB --> DEC_MASK["🎭 Decoder: Masked Self-Attention"]
+    DEC_MASK --> DEC_CROSS["🔗 Cross-Attention (Q from Decoder + K,V from Encoder)"]
+    ENC_OUT --> DEC_CROSS
+    DEC_CROSS --> DEC_FFN["⚙️ Feed-Forward Network (FFN)"]
+    DEC_FFN --> HEAD["🎯 Linear + Softmax → Next Token"]
+```
