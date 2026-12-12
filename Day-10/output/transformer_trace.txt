@@ -1,0 +1,9 @@
+=== Day 10: Transformer Block High-Level Trace ===
+Input tokens (seq_len=4): ['Transformers', 'use', 'self', 'attention']
+Config: d_model=4, n_heads=2, d_ff=16, vocab=4
+
+[1] Embedding + PosEnc shape : (4, 4)
+[2] After Self-Attn + Norm   : (4, 4)
+[3] After FFN + Norm         : (4, 4)
+[4] Next-Token Probabilities : [0.1223, 0.4489, 0.2463, 0.1825]
+    Predicted Next Token     : 'effectively' (p=0.4489)
