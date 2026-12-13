@@ -75,3 +75,7 @@ flowchart LR
     B --> C["2017+: Transformers & LLMs<br/>(Massive Dataset Pre-training)"]
     C --> D["GenAI App<br/>(Chat UI + LLM Brain + Tools/APIs)"]
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 01 Visual Diagram](./output/day01_visual.png)

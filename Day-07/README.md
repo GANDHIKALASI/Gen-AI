@@ -89,3 +89,7 @@ sequenceDiagram
     API-->>SDK: Generated Text + Token Usage
     SDK-->>U: Print response.text
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 07 Visual Diagram](./output/day07_visual.png)

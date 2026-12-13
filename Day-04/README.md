@@ -99,3 +99,6 @@ flowchart TD
     S -- "Focused (Code/SQL/Med)" --> SP["🎯 Specialized Model"]
 ```
 
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 04 Visual Diagram](./output/day04_visual.png)

@@ -92,3 +92,6 @@ flowchart LR
     L --> O["✅ Grounded Answer / Action<br/>(Verified & Guardrailed)"]
 ```
 
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 03 Visual Diagram](./output/day03_visual.png)

@@ -90,3 +90,7 @@ flowchart TD
     Q3 -- "Low-Latency MoE / EU" --> MISTRAL["🌪️ Mistral / Mixtral<br/>Fast MoE • Codestral"]
     Q3 -- "General Private RAG" --> LLAMA["🦙 Llama 8B / 70B<br/>Largest Ecosystem & Tooling"]
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 06 Visual Diagram](./output/day06_visual.png)

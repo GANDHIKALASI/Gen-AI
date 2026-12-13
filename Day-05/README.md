@@ -81,3 +81,6 @@ flowchart LR
     RT -- "Structured JSON / Reasoning<br/>(All-Rounder)" --> GPT["🧩 GPT-4o / o3"]
 ```
 
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 05 Visual Diagram](./output/day05_visual.png)

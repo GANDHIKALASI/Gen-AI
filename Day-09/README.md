@@ -95,3 +95,7 @@ flowchart LR
     CW -- "Yes" --> OK["✅ Full Context Preserved"]
     CW -- "No (Overflow)" --> ERR["❌ Error or Silent Truncation<br/>(System Rules Forgotten!)"]
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 09 Visual Diagram](./output/day09_visual.png)

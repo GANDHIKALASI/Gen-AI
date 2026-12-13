@@ -101,3 +101,6 @@ flowchart TD
     DL --> GEN["✨ Generative AI (GenAI)<br/>Creates brand-new Text, Image, Code<br/>Ex: Gemini, ChatGPT, Midjourney"]
 ```
 
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 02 Visual Diagram](./output/day02_visual.png)

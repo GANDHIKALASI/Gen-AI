@@ -94,3 +94,7 @@ flowchart LR
     LOOP -- "No (append token)" --> LLM
     LOOP -- "Yes (detokenize)" --> REPLY["📩 Stream Reply to UI"]
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 08 Visual Diagram](./output/day08_visual.png)

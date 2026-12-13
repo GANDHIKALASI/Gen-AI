@@ -116,3 +116,7 @@ flowchart TD
     DEC_CROSS --> DEC_FFN["⚙️ Feed-Forward Network (FFN)"]
     DEC_FFN --> HEAD["🎯 Linear + Softmax → Next Token"]
 ```
+
+### 🖼️ How It Works (Visual Diagram)
+
+![Day 10 Visual Diagram](./output/day10_visual.png)
