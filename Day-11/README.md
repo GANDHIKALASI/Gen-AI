@@ -82,3 +82,25 @@ When the model processes the word **`"it"`**:
   - **Query (`Q`):** Jo tum search bar mein likhte ho (*"python tutorial"*).
   - **Key (`K`):** Video ka title & tags.
   - **Value (`V`):** Video ke andar ka actual content jo tumhe milta hai!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Attention](https://img.shields.io/badge/Core-Self_Attention-38BDF8?style=for-the-badge)
+![QKV](https://img.shields.io/badge/Mechanism-Query_Key_Value-F59E0B?style=for-the-badge)
+![MultiHead](https://img.shields.io/badge/Scale-Multi_Head_Attention-10B981?style=for-the-badge)
+
+![Day 11 Attention Mechanism Visualization](./output/day11_visual.png)
+
+```mermaid
+flowchart LR
+    T["📝 Token: 'it'"] --> Q["🔎 Query (Q)<br/>What do I refer to?"]
+    ALL["📚 All Tokens<br/>('animal', 'street', 'tired')"] --> K["🏷️ Keys (K)<br/>What each token represents"]
+    ALL --> V["📦 Values (V)<br/>Meaning of each token"]
+    Q --> DOT["⚡ Score = (Q · Kᵀ) / √d"]
+    K --> DOT
+    DOT --> SM["📊 Softmax (%)<br/>animal: 62%, street: 5%"]
+    SM --> MIX["🧬 Weighted Sum with V<br/>'it' absorbs 'animal' context"]
+    V --> MIX
+```
