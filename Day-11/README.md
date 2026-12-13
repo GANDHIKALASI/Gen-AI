@@ -69,3 +69,16 @@ When the model processes the word **`"it"`**:
 ## ➡️ Next Day
 
 - **Day 12 (Monday, 14 Dec 2026):** *Model parameters, weights & biases* — Explain params vs weights with a tiny example.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Attention Mechanism kya hai?** Simple words mein, **attention ek focus spotlight hai** — jab model ek sentence padhta hai, toh har word dekhta hai ki *"is sentence ke baaki words mein mere liye sabse zaroori kaunsa word hai?"*
+- **Best Example:** Sentence dekho: `"The animal didn't cross the street because it was too tired."`
+  - Yahan `"it"` ka matlab kya hai — `animal` ya `street`?
+  - Self-Attention `"it"` ka **Query** baaki sab words ke **Key** se match karta hai → `"animal"` pe sabse zyada score (**62%**) aata hai → model samajh jaata hai ki **animal thaka hua tha, street nahi**!
+- **Q, K, V ka desi example (YouTube Search):**
+  - **Query (`Q`):** Jo tum search bar mein likhte ho (*"python tutorial"*).
+  - **Key (`K`):** Video ka title & tags.
+  - **Value (`V`):** Video ke andar ka actual content jo tumhe milta hai!
