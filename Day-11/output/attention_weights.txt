@@ -1,0 +1,14 @@
+=== Day 11: Self-Attention Weights for Query 'it' ===
+Sentence: "The animal didn't cross the street because it was too tired."
+Scaling factor: sqrt(3) = 1.7321
+
+  animal   | raw= 2.77 | weight= 54.7% | ################
+  tired    | raw= 1.20 | weight= 11.3% | ###
+  it       | raw= 1.06 | weight=  9.8% | ###
+  cross    | raw= 0.48 | weight=  5.6% | ##
+  because  | raw= 0.41 | weight=  5.1% | ##
+  didn't   | raw= 0.36 | weight=  4.9% | #
+  street   | raw= 0.28 | weight=  4.5% | #
+  The      | raw= 0.15 | weight=  4.0% | #
+
+Top attended token for 'it': 'animal' (54.7%)
