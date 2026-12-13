@@ -39,3 +39,33 @@ When the model processes the word **`"it"`**:
 | **Query (`Q`)** | What I am searching for | Current token asking for relevant context |
 | **Key (`K`)** | Index tag on each book | Every token advertising what info it holds |
 | **Value (`V`)** | Content inside the book | Actual semantic info blended into the output |
+
+---
+
+## 🔑 Key Points
+
+1. **Dynamic Context Mixing:** Static embeddings give `"bank"` one fixed vector; Self-Attention updates it using surrounding words (`"river"` vs `"money"`).
+2. **Scaled Dot-Product:** Dividing `Q · Kᵀ` by $\sqrt{d_k}$ keeps gradients stable before `Softmax` turns scores into percentages.
+3. **Multi-Head = Multiple Perspectives:** One head tracks pronouns (`it → animal`), another tracks verb-object (`cross → street`), another tracks negation (`didn't`).
+4. **Why $O(N^2)$ Cost:** Every token compares its Query against every token's Key — doubling context length quadruples attention pairs.
+
+---
+
+## 💻 Code / Output
+
+- [code/attention_intuition.py](./code/attention_intuition.py) — Zero-dependency Python script computing scaled dot-product attention (`Q · Kᵀ / √d → Softmax → Weighted V`) on a concrete pronoun example.
+- [output/attention_weights.txt](./output/attention_weights.txt) — Verified attention weight distribution from running `attention_intuition.py`.
+- [output/day11_visual.png](./output/day11_visual.png) — Attention heatmap + Q-K-V visual diagram.
+- See [notes.md](./notes.md) for Q/K/V and Multi-Head Attention intuition.
+
+---
+
+## ❓ Doubts
+
+- None for Day 11.
+
+---
+
+## ➡️ Next Day
+
+- **Day 12 (Monday, 14 Dec 2026):** *Model parameters, weights & biases* — Explain params vs weights with a tiny example.
