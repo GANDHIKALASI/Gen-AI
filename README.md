@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **10 / 180** days completed (5.6%) |
+| **Progress** | **11 / 180** days completed (6.1%) |
 
 ---
 
@@ -50,7 +50,7 @@
 | [Day-08](./Day-08/) | 10 Dec 2026 (Thu) | What is a language model? How ChatGPT-like apps work + Next-token prediction + tokens & tokenization | ✅ Done |
 | [Day-09](./Day-09/) | 11 Dec 2026 (Fri) | Vocabulary in LLMs + embeddings — intuition & examples + Context window & context length | ✅ Done |
 | [Day-10](./Day-10/) | 12 Dec 2026 (Sat) | Transformer architecture — high-level overview | ✅ Done |
-| [Day-11](./Day-11/) | 13 Dec 2026 (Sun) | Attention mechanism — intuition | ⬜ Pending |
+| [Day-11](./Day-11/) | 13 Dec 2026 (Sun) | Attention mechanism — intuition | ✅ Done |
 | [Day-12](./Day-12/) | 14 Dec 2026 (Mon) | Model parameters, weights & biases | ⬜ Pending |
 | [Day-13](./Day-13/) | 15 Dec 2026 (Tue) | Pre-training + fine-tuning | ⬜ Pending |
 | [Day-14](./Day-14/) | 16 Dec 2026 (Wed) | Inference — how an LLM generates a response, step by step | ⬜ Pending |
