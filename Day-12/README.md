@@ -38,3 +38,33 @@ Suppose after training:
 | **Phi-3 Mini** | `3.8B` | ~15.2 GB | ~7.6 GB | ~1.9 GB (Laptop / Mobile) |
 | **Llama-3 / Mistral** | `7B–8B` | ~28–32 GB | ~14–16 GB | ~3.5–4.0 GB (8 GB GPU / Mac) |
 | **Llama-3 Large** | `70B` | ~280 GB | ~140 GB | ~35 GB (2×24 GB or 1×48 GB GPU) |
+
+---
+
+## 🔑 Key Points
+
+1. **Weights Control Importance:** Large positive weight = strong positive influence; near-zero weight = feature ignored; negative weight = suppresses output.
+2. **Bias Shifts the Threshold:** Without bias (`b`), a neuron's line must pass through `(0, 0)`. Bias gives the model flexibility to shift outputs up or down.
+3. **Parameters ≠ Hyperparameters:** Parameters (`w`, `b`) are **learned** during training; hyperparameters (`learning_rate`, `temperature`, `top_p`) are **set by engineers**.
+4. **Quantization Shrinks VRAM:** Converting weights from `FP16` (16-bit) to `INT4` (4-bit) cuts memory by **4×** so 7B–8B models run locally on laptops.
+
+---
+
+## 💻 Code / Output
+
+- [code/params_weights_demo.py](./code/params_weights_demo.py) — Python script counting weights, biases, and total parameters for a tiny 2-layer network, plus computing VRAM for `3.8B`, `8B`, and `70B` models.
+- [output/params_summary.txt](./output/params_summary.txt) — Verified output from running `params_weights_demo.py`.
+- [output/day12_visual.png](./output/day12_visual.png) — Visual diagram of weights, biases, hyperparameters, and 7B VRAM sizing.
+- See [notes.md](./notes.md) for detailed parameter-counting formulas.
+
+---
+
+## ❓ Doubts
+
+- None for Day 12.
+
+---
+
+## ➡️ Next Day
+
+- **Day 13 (Tuesday, 15 Dec 2026):** *Pre-training + fine-tuning* — List when to pre-train, fine-tune, or just prompt.
