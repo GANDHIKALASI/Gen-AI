@@ -68,3 +68,13 @@ Suppose after training:
 ## ➡️ Next Day
 
 - **Day 13 (Tuesday, 15 Dec 2026):** *Pre-training + fine-tuning* — List when to pre-train, fine-tune, or just prompt.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Weights (`w`), Bias (`b`), aur Parameters mein kya farq hai?**
+  - **Weight (`w`):** Har input ki **importance** (kitna weightage dena hai). Jaise exam mein Maths ke marks ko `0.7` weight aur Attendance ko `0.3` weight.
+  - **Bias (`b`):** Ek **starting baseline** number (e.g., `+5` bonus marks) jo output ko upar ya neeche shift karta hai.
+  - **Parameters:** `Weights + Biases` ko milakar total **Parameters** kehte hain! Jab log bolte hain **"Llama-3 8B"**, uska matlab model ke andar **8 Billion** learned numbers (weights + biases) save hain.
+- **Best Example (Quantization / VRAM):** Ek `7B` model ko agar full `FP16` (2 bytes/param) mein chalao toh ~14 GB RAM/VRAM lagta hai, par `INT4` (4-bit) quantization se wahi model sirf **~3.5 GB** mein tumhare laptop pe chal jaata hai!
