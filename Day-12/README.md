@@ -78,3 +78,20 @@ Suppose after training:
   - **Bias (`b`):** Ek **starting baseline** number (e.g., `+5` bonus marks) jo output ko upar ya neeche shift karta hai.
   - **Parameters:** `Weights + Biases` ko milakar total **Parameters** kehte hain! Jab log bolte hain **"Llama-3 8B"**, uska matlab model ke andar **8 Billion** learned numbers (weights + biases) save hain.
 - **Best Example (Quantization / VRAM):** Ek `7B` model ko agar full `FP16` (2 bytes/param) mein chalao toh ~14 GB RAM/VRAM lagta hai, par `INT4` (4-bit) quantization se wahi model sirf **~3.5 GB** mein tumhare laptop pe chal jaata hai!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Parameters](https://img.shields.io/badge/Parameters-Weights_%2B_Biases-38BDF8?style=for-the-badge)
+![Quantization](https://img.shields.io/badge/VRAM-FP16_vs_INT4-10B981?style=for-the-badge)
+
+![Day 12 Parameters Weights and Biases Visualization](./output/day12_visual.png)
+
+```mermaid
+flowchart LR
+    X["📥 Inputs (x1, x2)"] --> MUL["✖️ Multiply by Weights (w1, w2)<br/>Learned Importance"]
+    MUL --> ADD["➕ Add Bias (b)<br/>Baseline Offset"]
+    ADD --> ACT["⚡ Activation / LayerNorm"]
+    ACT --> P["📦 Total Parameters = Σ(Weights + Biases)<br/>e.g. 7B–70B+ Learned Numbers"]
+```
