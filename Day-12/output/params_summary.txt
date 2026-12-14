@@ -1,0 +1,13 @@
+=== Part 1: Tiny House-Price Neuron (2 inputs -> 1 output) ===
+Formula : price = (0.05 * 1200) + (8.0 * 3) + 5.0 = 89.0 lakhs
+Counts  : weights=2, biases=1, total_parameters=3
+
+=== Part 2: Tiny 2-Layer MLP (4 -> 8 -> 2) ===
+Layer 1 (4->8) : weights=32, biases=8, params=40
+Layer 2 (8->2) : weights=16, biases=2, params=18
+Total MLP      : weights=48, biases=10, params=58
+
+=== Part 3: LLM Weight Memory (VRAM) Estimator ===
+- Phi-3 (3.8B)   | FP32:  15.2 GB | FP16:   7.6 GB | INT4:  1.9 GB
+- Llama-3 (8B)   | FP32:  32.0 GB | FP16:  16.0 GB | INT4:  4.0 GB
+- Llama-3 (70B)  | FP32: 280.0 GB | FP16: 140.0 GB | INT4: 35.0 GB
