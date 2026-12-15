@@ -1,0 +1,19 @@
+=== Day 13: Prompt vs. RAG vs. Fine-Tune vs. Pre-Train ===
+
+[1] Scenario : Summarize meeting transcripts into bullet points
+    Strategy : Just Prompt (Zero-shot / Few-shot — fastest & cheapest)
+
+[2] Scenario : Answer employee HR questions from updated PDFs
+    Strategy : Prompting + RAG (Retrieve live/private docs at query time)
+
+[3] Scenario : Generate custom company SQL queries at <200ms on 8B model
+    Strategy : Fine-Tune with SFT / LoRA (Teach format, tone, or distill to 7B)
+
+[4] Scenario : Customer support bot with live order DB + strict brand voice
+    Strategy : RAG + LoRA Fine-Tuning (Grounded facts + consistent style)
+
+[5] Scenario : Extract invoice fields into JSON using frontier API
+    Strategy : Just Prompt (Zero-shot / Few-shot — fastest & cheapest)
+
+[6] Scenario : Train a new protein/DNA sequence foundation model
+    Strategy : Pre-Train from Scratch (Rare — massive compute & data)
