@@ -67,3 +67,24 @@
   - **Fine-Tuning = Job-Specific Training (Specialization):** Already smart model ko thousands of exact examples dikha kar kisi **ek kaam** (jaise medical notes, SQL, ya brand tone) mein expert banana (`SFT / LoRA`).
   - **Prompting = Open-Book Instructions:** Bina model ki weights change kiye, bas achha prompt aur context (RAG) dekar kaam nikalna!
 - **Best Rule:** Pehle **Prompt** try karo → agar company ke private docs chahiye toh **RAG** lagao → agar exact style/format/latency fix karni ho toh **Fine-Tuning (LoRA)** karo → **Pre-Training** tabhi jab tum OpenAI/Google jaisa naya base model bana rahe ho!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![PreTraining](https://img.shields.io/badge/Stage_1-Pre_Training-EF4444?style=for-the-badge)
+![FineTuning](https://img.shields.io/badge/Stage_2-SFT_%26_LoRA-F59E0B?style=for-the-badge)
+![Prompting](https://img.shields.io/badge/Try_First-Prompt_%26_RAG-10B981?style=for-the-badge)
+
+![Day 13 Pre-Training and Fine-Tuning Visualization](./output/day13_visual.png)
+
+```mermaid
+flowchart TD
+    START["🎯 New GenAI Use Case"] --> P["1️⃣ Try Prompting (Zero / Few-Shot)"]
+    P -- "Works well?" --> DONE["✅ Ship It!"]
+    P -- "Needs private/live facts" --> RAG["2️⃣ Add RAG (Vector DB Retrieval)"]
+    RAG -- "Works well?" --> DONE
+    RAG -- "Need strict style, format,<br/>or smaller/faster model" --> FT["3️⃣ Fine-Tune (SFT + LoRA / QLoRA)"]
+    FT -- "Works well?" --> DONE
+    FT -- "New modality / trillions<br/>of proprietary tokens" --> PT["4️⃣ Pre-Train from Scratch (Rare)"]
+```
