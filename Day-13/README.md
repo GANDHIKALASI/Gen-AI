@@ -27,3 +27,33 @@
 | **2. RAG (Prompt + Retrieval)** | Model needs **private, proprietary, or real-time changing knowledge** | Company docs/DB • Hours • Low cost | Internal HR/policy Q&A bot, live product support |
 | **3. Fine-Tune (SFT / LoRA)** | Need **consistent style, strict output format, lower latency**, or a smaller model beating a larger one on 1 narrow task | 500–50K labeled pairs • Hours–Days • Medium cost | Custom SQL dialect generator, brand-voice support bot |
 | **4. Pre-Train (From Scratch)** | Building a foundation model for a **brand-new modality/language** or massive proprietary corpus (rare!) | Trillions of tokens • Months • Millions USD | AlphaFold / DNA language model, sovereign foundation LLM |
+
+---
+
+## 🔑 Key Points
+
+1. **Fine-Tuning Is for Behavior, RAG Is for Knowledge:** Don't fine-tune a model just to memorize company PDFs that change weekly — use **RAG** for facts and **Fine-Tuning** for style/format/task precision.
+2. **LoRA / QLoRA Makes Fine-Tuning Accessible:** Instead of updating all 8B parameters, LoRA freezes base weights and trains tiny `<1%` adapter matrices on a single GPU.
+3. **Never Pre-Train Unless Necessary:** Almost 99% of AI engineering products succeed with Prompting + RAG + optional LoRA fine-tuning.
+4. **Eval Dataset Comes First:** You cannot fine-tune well without a clean, high-quality evaluation set to prove the fine-tuned model actually beats prompting.
+
+---
+
+## 💻 Code / Output
+
+- [code/training_decision_helper.py](./code/training_decision_helper.py) — Python decision-tree helper recommending `Prompting`, `RAG`, `Fine-Tuning (LoRA)`, or `Pre-Training` across 6 real-world scenarios.
+- [output/decision_matrix.txt](./output/decision_matrix.txt) — Verified output from running `training_decision_helper.py`.
+- [output/day13_visual.png](./output/day13_visual.png) — Visual diagram of the 3-stage training lifecycle and engineering decision ladder.
+- See [notes.md](./notes.md) for LoRA, QLoRA, SFT, and RLHF/DPO notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 13.
+
+---
+
+## ➡️ Next Day
+
+- **Day 14 (Wednesday, 16 Dec 2026):** *Inference — how an LLM generates a response, step by step* — Trace one prompt through generation.
