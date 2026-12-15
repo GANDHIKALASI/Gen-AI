@@ -57,3 +57,13 @@
 ## ➡️ Next Day
 
 - **Day 14 (Wednesday, 16 Dec 2026):** *Inference — how an LLM generates a response, step by step* — Trace one prompt through generation.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Pre-Training vs Fine-Tuning ka simple school analogy:**
+  - **Pre-Training = School + College (General Education):** Model trillions of words padh kar general world knowledge aur language seekhta hai (`Base Model`). Yeh bahut mehenga hai (crores of rupees & months).
+  - **Fine-Tuning = Job-Specific Training (Specialization):** Already smart model ko thousands of exact examples dikha kar kisi **ek kaam** (jaise medical notes, SQL, ya brand tone) mein expert banana (`SFT / LoRA`).
+  - **Prompting = Open-Book Instructions:** Bina model ki weights change kiye, bas achha prompt aur context (RAG) dekar kaam nikalna!
+- **Best Rule:** Pehle **Prompt** try karo → agar company ke private docs chahiye toh **RAG** lagao → agar exact style/format/latency fix karni ho toh **Fine-Tuning (LoRA)** karo → **Pre-Training** tabhi jab tum OpenAI/Google jaisa naya base model bana rahe ho!
