@@ -17,3 +17,18 @@
   2. **Decode Phase:** Generates **one token at a time** autoregressively using the KV-Cache (**TPOT** — Time Per Output Token).
 - **Stop Conditions:** Generation ends when the model emits an `<EOS>` (End-of-Sequence) token, hits `max_output_tokens`, or matches a custom `stop_sequence`.
 - **Streaming:** Instead of waiting for the whole paragraph, servers stream each decoded token immediately over SSE (`Server-Sent Events`).
+
+---
+
+## 🛠️ What I Built — Tracing One Prompt Step by Step
+
+Prompt: **`"The capital of France is"`**
+
+| Step | Stage | What Happens Inside the LLM | Output / State |
+| :---: | :--- | :--- | :--- |
+| **1** | **Tokenize** | BPE tokenizer splits text into subword IDs | `["The", " capital", " of", " France", " is"]` (5 tokens) |
+| **2** | **Prefill (Parallel)** | All 5 tokens run through Transformer layers at once; Keys & Values saved to **KV-Cache** | `KV-Cache = 5 entries`; logits for token #6 |
+| **3** | **Decode Step 1** | Softmax picks highest-probability next token (`" Paris"`, `94.2%`); streamed to user | Sequence = 6 tokens (`KV-Cache = 6`) |
+| **4** | **Decode Step 2** | Only `" Paris"` passes through layers (attending to cached K,V); predicts `"."` (`89.0%`) | Sequence = 7 tokens (`KV-Cache = 7`) |
+| **5** | **Decode Step 3** | Predicts `<EOS>` (`97.5%`) → **Stop condition triggered!** | Loop terminates |
+| **6** | **Detokenize** | Output IDs converted back to clean UTF-8 text | **`" Paris."`** |
