@@ -1,0 +1,8 @@
+=== Day 14: Step-by-Step LLM Inference Trace ===
+Prompt         : 'The capital of France is'
+[1] Tokenize   : ['The', 'capital', 'of', 'France', 'is'] (5 tokens)
+[2] Prefill    : Processed 5 tokens in parallel -> KV-Cache=5
+[3.1] Decode : candidates=['Paris':94.2%, 'Lyon':3.1%, 'located':1.5%] -> picked='Paris' (94.2%) | KV-Cache=6
+[3.2] Decode : candidates=['.':89.0%, ',':7.2%, '!':2.1%] -> picked='.' (89.0%) | KV-Cache=7
+[3.3] Decode : candidates=['<EOS>':97.5%, 'It':1.5%, 'The':0.6%] -> picked='<EOS>' (97.5%) | KV-Cache=8
+[4] Detokenize : 'Paris.' (finish_reason=stop)
