@@ -71,3 +71,22 @@ Prompt: **`"The capital of France is"`**
   1. **Prefill (Poora question ek saath padhna):** Jab tum prompt bhejte ho, model saare input tokens ko **ek hi baar mein parallel** padh leta hai aur unke notes (**KV-Cache**) save kar leta hai. Pehla word dikhne tak ka time = **TTFT**.
   2. **Decode (Ek-ek word karke likhna):** Ab model saved KV-Cache ki madad se **ek-ek token** predict karke stream karta hai jab tak `<EOS>` (Full Stop / End) na aa jaaye!
 - **Best Example:** Socho tum ek **book summary** likh rahe ho — pehle poora chapter ek baar padh ke highlights (**KV-Cache**) bana lete ho (**Prefill**), phir har sentence likhte waqt baar-baar chapter dobara nahi padhte, bas apne highlights dekh kar agla word likhte jaate ho (**Decode**)!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Inference](https://img.shields.io/badge/Inference-Prefill_%2B_Decode-38BDF8?style=for-the-badge)
+![KVCache](https://img.shields.io/badge/Optimization-KV_Cache-10B981?style=for-the-badge)
+
+![Day 14 LLM Inference Step-by-Step Visualization](./output/day14_visual.png)
+
+```mermaid
+flowchart LR
+    P["📝 Prompt<br/>'The capital of France is'"] --> TOK["✂️ Tokenize<br/>5 Token IDs"]
+    TOK --> PRE["⚡ Phase 1: Prefill<br/>Parallel Pass + Fill KV-Cache<br/>(TTFT)"]
+    PRE --> DEC["🔁 Phase 2: Decode Step<br/>Predict 1 Token + Update KV-Cache"]
+    DEC --> STOP{"<EOS> or<br/>max_tokens?"}
+    STOP -- "No (stream token)" --> DEC
+    STOP -- "Yes" --> OUT["✅ Final Reply: 'Paris.'"]
+```
