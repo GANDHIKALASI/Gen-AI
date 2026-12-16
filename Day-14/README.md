@@ -62,3 +62,12 @@ Prompt: **`"The capital of France is"`**
 ## ➡️ Next Day
 
 - **Day 15 (Thursday, 17 Dec 2026):** *Temperature, Top-K, Top-P, max output tokens, deterministic vs non-deterministic* — Experiment: same prompt, 3 temperatures, compare.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **LLM Inference do parts mein chalta hai:**
+  1. **Prefill (Poora question ek saath padhna):** Jab tum prompt bhejte ho, model saare input tokens ko **ek hi baar mein parallel** padh leta hai aur unke notes (**KV-Cache**) save kar leta hai. Pehla word dikhne tak ka time = **TTFT**.
+  2. **Decode (Ek-ek word karke likhna):** Ab model saved KV-Cache ki madad se **ek-ek token** predict karke stream karta hai jab tak `<EOS>` (Full Stop / End) na aa jaaye!
+- **Best Example:** Socho tum ek **book summary** likh rahe ho — pehle poora chapter ek baar padh ke highlights (**KV-Cache**) bana lete ho (**Prefill**), phir har sentence likhte waqt baar-baar chapter dobara nahi padhte, bas apne highlights dekh kar agla word likhte jaate ho (**Decode**)!
