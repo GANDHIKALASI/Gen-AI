@@ -32,3 +32,33 @@ Prompt: **`"The capital of France is"`**
 | **4** | **Decode Step 2** | Only `" Paris"` passes through layers (attending to cached K,V); predicts `"."` (`89.0%`) | Sequence = 7 tokens (`KV-Cache = 7`) |
 | **5** | **Decode Step 3** | Predicts `<EOS>` (`97.5%`) → **Stop condition triggered!** | Loop terminates |
 | **6** | **Detokenize** | Output IDs converted back to clean UTF-8 text | **`" Paris."`** |
+
+---
+
+## 🔑 Key Points
+
+1. **Prefill = Compute-Bound, Decode = Memory-Bound:** Prefill parallelizes across all prompt tokens; Decode generates 1 token at a time and is limited by how fast GPU memory bandwidth reads weights + KV-cache.
+2. **KV-Cache Prevents Rework:** Caching past Key and Value vectors avoids recomputing the entire prompt at every generated token.
+3. **TTFT vs. TPOT:** Users judge chat responsiveness by **TTFT** (how fast the first word appears) and **TPOT / tokens-per-sec** (how fast words stream).
+4. **Always Set `max_output_tokens`:** Prevents runaway cost/latency if the model fails to emit `<EOS>` quickly.
+
+---
+
+## 💻 Code / Output
+
+- [code/inference_tracer.py](./code/inference_tracer.py) — Python simulator tracing `"The capital of France is"` through Tokenize → Prefill (KV-Cache) → Decode steps → `<EOS>` → Detokenize.
+- [output/inference_trace.txt](./output/inference_trace.txt) — Verified step-by-step trace output from `inference_tracer.py`.
+- [output/day14_visual.png](./output/day14_visual.png) — Visual diagram of Prefill, Decode, and KV-Cache.
+- See [notes.md](./notes.md) for latency metrics (`TTFT`, `TPOT`) and inference bottlenecks.
+
+---
+
+## ❓ Doubts
+
+- None for Day 14.
+
+---
+
+## ➡️ Next Day
+
+- **Day 15 (Thursday, 17 Dec 2026):** *Temperature, Top-K, Top-P, max output tokens, deterministic vs non-deterministic* — Experiment: same prompt, 3 temperatures, compare.
