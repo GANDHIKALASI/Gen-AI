@@ -17,3 +17,24 @@
 - **Top-P (Nucleus Sampling):** Dynamically keeps the smallest set of top tokens whose cumulative probability reaches `P` (e.g., `P = 0.90`).
 - **Max Output Tokens:** Hard cap on how many tokens the model may generate in one response (controls cost, latency, and prevents runaway loops).
 - **Deterministic vs. Non-Deterministic:** `temperature = 0` (greedy decoding) gives repeatable answers; `temperature > 0` samples randomly across valid tokens (varying each run unless a fixed `seed` is used).
+
+---
+
+## 🛠️ What I Built — Same Prompt, 3 Temperatures Experiment
+
+Prompt: **`"Write a 1-line tagline for an AI study tracker:"`**
+
+| Temperature | Mode | Sampled Output Behavior (3 Runs) | Best Used For |
+| :---: | :--- | :--- | :--- |
+| **`T = 0.0`** | **Deterministic (Greedy)** | Identical every run: `"Build daily AI mastery, one focused day at a time."` | JSON extraction, SQL, classification, unit tests, RAG facts |
+| **`T = 0.7`** | **Balanced (Default)** | Slight natural variety across runs; coherent and engaging | Chatbots, blog intros, study notes, explanations |
+| **`T = 1.5`** | **High Creativity / Risky** | Wild, unexpected wordings (and occasional off-topic drift) | Brainstorming names, poetry, fiction (pair with `top_p=0.9`) |
+
+### Sampling Controls Summary
+
+| Parameter | What It Controls | Typical Range |
+| :--- | :--- | :--- |
+| `temperature` | Sharpness vs. flatness of probability curve | `0.0` (exact) → `0.7` (balanced) → `1.2+` (wild) |
+| `top_k` | Fixed count of top candidate tokens kept | `1` (greedy) to `40–50` |
+| `top_p` | Cumulative probability cutoff (nucleus) | `0.85` – `0.95` |
+| `max_output_tokens` | Maximum generated tokens allowed | `128` – `4096+` |
