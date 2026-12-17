@@ -38,3 +38,33 @@ Prompt: **`"Write a 1-line tagline for an AI study tracker:"`**
 | `top_k` | Fixed count of top candidate tokens kept | `1` (greedy) to `40–50` |
 | `top_p` | Cumulative probability cutoff (nucleus) | `0.85` – `0.95` |
 | `max_output_tokens` | Maximum generated tokens allowed | `128` – `4096+` |
+
+---
+
+## 🔑 Key Points
+
+1. **Order of Operations:** `Logits → Divide by Temperature → Top-K Filter → Top-P Filter → Softmax → Sample Token`.
+2. **Use `temperature = 0.0` for Engineering Tasks:** Structured JSON, tool calls, SQL, and evaluation benchmarks need deterministic, repeatable outputs.
+3. **Top-P Adapts Better Than Top-K:** When a model is confident (1 obvious word), `Top-P = 0.9` keeps only 1–2 tokens; when uncertain, it keeps 20+ tokens automatically.
+4. **Section 2 Complete!** Days 8–15 covered Language Models, Tokenization, Embeddings, Context Windows, Transformers, Attention, Parameters/Weights, Pre-training/Fine-tuning, Inference, and Sampling Controls.
+
+---
+
+## 💻 Code / Output
+
+- [code/sampling_experiment.py](./code/sampling_experiment.py) — Python experiment comparing `T=0.0`, `T=0.7`, and `T=1.5` (with `top_k` and `top_p` filtering) across 3 runs of the same prompt.
+- [output/temperature_comparison.txt](./output/temperature_comparison.txt) — Verified output from running `sampling_experiment.py`.
+- [output/day15_visual.png](./output/day15_visual.png) — Probability bar charts for `T=0.0`, `T=0.7`, and `T=1.5`.
+- See [notes.md](./notes.md) for recommended production presets and Section 2 wrap-up.
+
+---
+
+## ❓ Doubts
+
+- None for Day 15.
+
+---
+
+## ➡️ Next Day
+
+- **Day 16 (Friday, 18 Dec 2026) — Section 3: Prompt Engineering:** *What is prompt engineering? How LLMs interpret prompts + Zero-shot, one-shot, few-shot prompting*.
