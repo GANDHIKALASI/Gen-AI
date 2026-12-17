@@ -81,3 +81,24 @@ Prompt: **`"Write a 1-line tagline for an AI study tracker:"`**
   - **Top-K:** Sirf top `K` words (e.g. top 40) rakho, baaki sab hata do.
   - **Top-P:** Top se utne words rakho jinka total probability `P` (e.g. `90%`) ho jaaye — yeh smart hai kyunki jab answer obvious ho toh 1-2 word hi rakhta hai!
 - **Max Output Tokens:** Jawab ki **maximum length limit** taaki bill aur time control mein rahe.
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Temperature](https://img.shields.io/badge/Decoding-Temperature_0.0_to_1.5-38BDF8?style=for-the-badge)
+![TopP](https://img.shields.io/badge/Sampling-Top_K_%26_Top_P-10B981?style=for-the-badge)
+![Section2](https://img.shields.io/badge/Section_2-LLM_Deep_Dive_Complete-8B5CF6?style=for-the-badge)
+
+![Day 15 Temperature Top-K Top-P Visualization](./output/day15_visual.png)
+
+```mermaid
+flowchart LR
+    L["📊 Raw Logits<br/>[4.0, 3.2, 2.5, 1.4, 0.8]"] --> T{"🌡️ Temperature?"}
+    T -- "T = 0.0 (Greedy)" --> DET["🎯 Pick Argmax<br/>100% Deterministic"]
+    T -- "T > 0 (e.g. 0.7 / 1.5)" --> SC["➗ Scale: logits / T"]
+    SC --> TK["✂️ Top-K & Top-P Filter<br/>Drop low-probability tail"]
+    TK --> SM["🎲 Softmax & Sample<br/>Non-deterministic choice"]
+    DET --> CAP{"📏 < max_output_tokens?"}
+    SM --> CAP
+```
