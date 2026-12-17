@@ -68,3 +68,16 @@ Prompt: **`"Write a 1-line tagline for an AI study tracker:"`**
 ## ➡️ Next Day
 
 - **Day 16 (Friday, 18 Dec 2026) — Section 3: Prompt Engineering:** *What is prompt engineering? How LLMs interpret prompts + Zero-shot, one-shot, few-shot prompting*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Temperature kya hai?** Model ke **mood / creativity knob**!
+  - `T = 0.0` (**Deterministic**): Bilkul strict topper — har baar wahi #1 safest answer dega. JSON, SQL, ya coding ke liye best!
+  - `T = 0.7` (**Balanced**): Natural aur smart — thodi variety ke saath accurate reply (chatbots ke liye best).
+  - `T = 1.5` (**Creative / Wild**): Kam probability wale words ko bhi chance deta hai — brainstorming aur stories mein mast, par kabhi-kabhi topic se bhatak sakta hai!
+- **Top-K vs Top-P:**
+  - **Top-K:** Sirf top `K` words (e.g. top 40) rakho, baaki sab hata do.
+  - **Top-P:** Top se utne words rakho jinka total probability `P` (e.g. `90%`) ho jaaye — yeh smart hai kyunki jab answer obvious ho toh 1-2 word hi rakhta hai!
+- **Max Output Tokens:** Jawab ki **maximum length limit** taaki bill aur time control mein rahe.
