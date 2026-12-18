@@ -66,3 +66,14 @@ Task: **Classify customer support ticket into `Sentiment | Priority`** for `"App
 ## ➡️ Next Day
 
 - **Day 17 (Saturday, 19 Dec 2026):** *Role / persona prompting + system vs user vs assistant messages + Instruction prompting + providing context & relevant information*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Prompt Engineering kya hai?** LLM ko **exact aur clear instructions** dene ki kala, taaki woh guess na kare aur wahi output de jo tumhe chahiye.
+- **LLM prompt ko kaise samajhta hai?** Model tumhare prompt ka next-word continuation karta hai. Agar tum likhoge `"Explain RAG"` toh woh 2-page lamba essay likh dega; par agar tum **Role + Audience + Format + Length** doge toh bilkul crisp answer milega!
+- **Zero-Shot, One-Shot, Few-Shot ka simple matlab:**
+  - **Zero-Shot:** Bina kisi example ke seedha kaam bolna (*"Is review ka sentiment batao"*).
+  - **One-Shot:** **1 example** dikha kar pattern set karna (*"Late delivery -> Negative | High"*).
+  - **Few-Shot:** **2–5 examples** dikhana taaki model mushkil aur edge-case inputs ko bhi bina galti sahi format mein classify kare!
