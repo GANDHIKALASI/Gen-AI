@@ -17,3 +17,13 @@
 4. **Examples (Shots):** 0, 1, or 2–5 `(input -> output)` demonstrations.
 5. **Constraints:** Word limit, tone, what to avoid, fallback when unsure.
 6. **Output Format:** JSON schema, Markdown table, or bullet list.
+
+---
+
+## 3. Zero-Shot vs. One-Shot vs. Few-Shot Trade-Offs
+
+| Technique | When to Use | Watch Out For |
+| :--- | :--- | :--- |
+| **Zero-Shot** | Simple summarization, translation, clear Q&A on frontier models | Inconsistent formatting across runs |
+| **One-Shot** | When you only need to demonstrate the **exact output shape** | Model may over-copy the single example's label or length |
+| **Few-Shot (2–5)** | Classification, entity extraction, custom formatting, edge cases | Include balanced/diverse labels so the model doesn't bias toward one class |
