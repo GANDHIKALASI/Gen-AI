@@ -77,3 +77,21 @@ Task: **Classify customer support ticket into `Sentiment | Priority`** for `"App
   - **Zero-Shot:** Bina kisi example ke seedha kaam bolna (*"Is review ka sentiment batao"*).
   - **One-Shot:** **1 example** dikha kar pattern set karna (*"Late delivery -> Negative | High"*).
   - **Few-Shot:** **2–5 examples** dikhana taaki model mushkil aur edge-case inputs ko bhi bina galti sahi format mein classify kare!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![PromptEngineering](https://img.shields.io/badge/Section_3-Prompt_Engineering-38BDF8?style=for-the-badge)
+![FewShot](https://img.shields.io/badge/Technique-Zero_%7C_One_%7C_Few_Shot-10B981?style=for-the-badge)
+
+![Day 16 Prompt Engineering Visualization](./output/day16_visual.png)
+
+```mermaid
+flowchart LR
+    BAD["❌ Vague Prompt<br/>'Explain RAG.'"] --> ADD["🛠️ Add Structure<br/>Role + Task + Context + Format"]
+    ADD --> S{"📚 Add Examples?"}
+    S -- "0 Examples" --> ZS["⚡ Zero-Shot<br/>Fast, simple tasks"]
+    S -- "1 Example" --> OS["🎯 One-Shot<br/>Locks output format"]
+    S -- "2–5 Examples" --> FS["🏆 Few-Shot<br/>Best accuracy & edge cases"]
+```
