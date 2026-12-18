@@ -36,3 +36,33 @@ Task: **Classify customer support ticket into `Sentiment | Priority`** for `"App
 | **Zero-Shot** | `0` | Medium | Lowest | Sometimes returns full sentences instead of `Sentiment \| Priority` |
 | **One-Shot** | `1` | High | Low | Follows the exact `Negative \| High` pattern |
 | **Few-Shot** | `3` | Very High | Medium | Handles neutral/mixed edge cases (`Neutral \| Low`, `Negative \| High`) cleanly |
+
+---
+
+## 🔑 Key Points
+
+1. **Garbage In, Garbage Out:** Vague prompts force the LLM to guess your audience, length, and format — resulting in generic filler.
+2. **Show, Don't Just Tell (Few-Shot):** Providing 2–5 diverse examples beats writing 10 lines of rules when you need strict formatting or edge-case consistency.
+3. **Positive Instructions > Negative Rules:** Saying *"Return only valid JSON with keys `sentiment` and `priority`"* works better than *"Don't add extra text"*.
+4. **Prompting First, Always:** Good zero/few-shot prompting solves ~70–80% of tasks before you ever need fine-tuning.
+
+---
+
+## 💻 Code / Output
+
+- [code/prompt_shots_demo.py](./code/prompt_shots_demo.py) — Python script showcasing the 3 bad-to-good prompt rewrites and generating Zero-Shot, One-Shot, and Few-Shot prompts on the same ticket classification task.
+- [output/prompt_comparison.txt](./output/prompt_comparison.txt) — Verified output from running `prompt_shots_demo.py`.
+- [output/day16_visual.png](./output/day16_visual.png) — Visual comparison of Zero-Shot, One-Shot, Few-Shot, and Prompt Formula.
+- See [notes.md](./notes.md) for the 6-part prompt anatomy and trade-off notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 16.
+
+---
+
+## ➡️ Next Day
+
+- **Day 17 (Saturday, 19 Dec 2026):** *Role / persona prompting + system vs user vs assistant messages + Instruction prompting + providing context & relevant information*.
