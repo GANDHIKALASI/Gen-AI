@@ -1,0 +1,35 @@
+=== Part 1: 3 Bad Prompts -> Good Prompts ===
+
+[1] BAD : Explain RAG.
+    GOOD: Act as a senior AI engineer. Explain RAG in 3 bullet points for a backend developer, include 1 concrete example, and keep it under 80 words.
+
+[2] BAD : Fix my Python code.
+    GOOD: Review this Python function for edge-case bugs and time complexity. Return: (1) root cause in 1 line, (2) fixed code block only.
+
+[3] BAD : Write a cold email for AI tool.
+    GOOD: Write a 4-sentence B2B cold email to a SaaS CTO pitching an AI log analyzer. Tone: direct, no buzzwords, end with a 15-min demo question.
+
+=== Part 2: Zero-Shot vs One-Shot vs Few-Shot (Same Task) ===
+
+--- Zero-Shot (0 examples, 134 chars) ---
+Classify the support ticket as `Sentiment | Priority`.
+Ticket: "Export button hangs on large PDFs; blocking our weekly report."
+Label:
+
+--- One-Shot (1 examples, 223 chars) ---
+Classify the support ticket as `Sentiment | Priority`.
+Ticket: "App crashed twice during checkout and charged me twice!"
+Label: Negative | High
+Ticket: "Export button hangs on large PDFs; blocking our weekly report."
+Label:
+
+--- Few-Shot (3 examples, 388 chars) ---
+Classify the support ticket as `Sentiment | Priority`.
+Ticket: "App crashed twice during checkout and charged me twice!"
+Label: Negative | High
+Ticket: "Love the new dark mode, makes studying at night super easy."
+Label: Positive | Low
+Ticket: "How do I update my billing email address?"
+Label: Neutral | Low
+Ticket: "Export button hangs on large PDFs; blocking our weekly report."
+Label:
