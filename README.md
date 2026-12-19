@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **16 / 180** days completed (8.9%) |
+| **Progress** | **17 / 180** days completed (9.4%) |
 
 ---
 
@@ -56,7 +56,7 @@
 | [Day-14](./Day-14/) | 16 Dec 2026 (Wed) | Inference — how an LLM generates a response, step by step | ✅ Done |
 | [Day-15](./Day-15/) | 17 Dec 2026 (Thu) | Temperature, Top-K, Top-P, max output tokens, deterministic vs non-deterministic | ✅ Done |
 | [Day-16](./Day-16/) | 18 Dec 2026 (Fri) | What is prompt engineering? How LLMs interpret prompts + Zero-shot, one-shot, few-shot prompting | ✅ Done |
-| [Day-17](./Day-17/) | 19 Dec 2026 (Sat) | Role / persona prompting + system vs user vs assistant messages + Instruction prompting + providing context & relevant information | ⬜ Pending |
+| [Day-17](./Day-17/) | 19 Dec 2026 (Sat) | Role / persona prompting + system vs user vs assistant messages + Instruction prompting + providing context & relevant information | ✅ Done |
 | [Day-18](./Day-18/) | 20 Dec 2026 (Sun) | Structured prompting: XML & JSON, output formatting & format constraints | ⬜ Pending |
 | [Day-19](./Day-19/) | 21 Dec 2026 (Mon) | Prompt templates, dynamic variables + prompt chaining | ⬜ Pending |
 | [Day-20](./Day-20/) | 22 Dec 2026 (Tue) | Chain-of-Thought + reasoning prompts; context engineering; evaluating prompt quality | ⬜ Pending |
