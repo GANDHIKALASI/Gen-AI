@@ -77,3 +77,22 @@ Task: **`"Why did our AWS bill jump 42% this week?"`**
 - **Context add karne se kya badalta hai?**
   - Bina context ke poochoge *"AWS bill kyun badha?"* → model 10 generic guesses dega (EC2, S3, RDS...).
   - Par jab tum **exact billing context** (`NAT Gateway +310 GB`) doge → model seedha exact root cause aur fix (`Add S3 VPC Endpoint`) dega — **no hallucination, 95%+ accuracy**!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![PersonaPrompting](https://img.shields.io/badge/Technique-Role_%26_Persona-F59E0B?style=for-the-badge)
+![MessageRoles](https://img.shields.io/badge/Messages-System_%7C_User_%7C_Assistant-38BDF8?style=for-the-badge)
+![Context](https://img.shields.io/badge/Grounding-Context_First-10B981?style=for-the-badge)
+
+![Day 17 Message Roles and Context Grounding Visualization](./output/day17_visual.png)
+
+```mermaid
+flowchart LR
+    SYS["🛡️ System Message<br/>Persona + Rules + Fallback"] --> LLM["🧠 LLM"]
+    CTX["📄 Relevant Context<br/>Logs / Metrics / Docs"] --> USR["👤 User Message<br/>Task + Context"]
+    USR --> LLM
+    HIS["💬 Assistant History<br/>Prior / Example Replies"] --> LLM
+    LLM --> OUT["✅ Grounded, Persona-Aligned Answer"]
+```
