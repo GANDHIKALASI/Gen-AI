@@ -65,3 +65,15 @@ Task: **`"Why did our AWS bill jump 42% this week?"`**
 ## ➡️ Next Day
 
 - **Day 18 (Sunday, 20 Dec 2026):** *Structured prompting: XML & JSON, output formatting & format constraints* — Force JSON output and validate it in code.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **System, User, Assistant messages ka simple matlab:**
+  - **System:** Model ka **role & rules** (*"Tum ek Senior Cloud Engineer ho, sirf diye gaye data se jawab do"*). Yeh boss ki instruction hai!
+  - **User:** Tumhara **actual sawal + relevant data/context**.
+  - **Assistant:** Model ka **pichla reply** (chat history ya example replies).
+- **Context add karne se kya badalta hai?**
+  - Bina context ke poochoge *"AWS bill kyun badha?"* → model 10 generic guesses dega (EC2, S3, RDS...).
+  - Par jab tum **exact billing context** (`NAT Gateway +310 GB`) doge → model seedha exact root cause aur fix (`Add S3 VPC Endpoint`) dega — **no hallucination, 95%+ accuracy**!
