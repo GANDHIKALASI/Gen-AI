@@ -9,3 +9,12 @@ Modern chat APIs separate a prompt into structured message roles:
 3. **`assistant` (History / Examples):** Holds previous replies (for multi-turn memory) or synthetic few-shot examples.
 
 > **Why Separate `system` from `user`?** Keeping rules in `system` and untrusted text in `user` makes prompt injection harder and keeps behavior consistent across turns.
+
+---
+
+## 2. Instruction Prompting + Context Grounding Checklist
+
+1. **Be Specific with Persona:** *"Senior Cloud FinOps Engineer"* works much better than *"helpful assistant"*.
+2. **Fence Context Clearly:** Wrap context in `<context>...</context>` or Markdown blocks so the model separates **instructions** from **data**.
+3. **Add a Grounding Rule:** *"Answer using ONLY the provided context. If missing, say 'Insufficient data'."*
+4. **Measure Before/After:** Compare `specificity`, `groundedness`, and `actionability` when adding context so you know the prompt actually improved.
