@@ -35,3 +35,33 @@ Task: **`"Why did our AWS bill jump 42% this week?"`**
 | **Groundedness** | 20% (speculative) | 95% (every claim backed by provided billing facts) |
 | **Actionability** | Low (needs 3+ follow-ups) | High (`Add S3 Gateway VPC Endpoint` on first reply) |
 | **Hallucination Risk** | High | Very Low (constrained by `system` rule) |
+
+---
+
+## 🔑 Key Points
+
+1. **System Message = Policy Layer:** Put stable persona, tone, format rules, and safety guardrails in `system` — never mix them with untrusted user input.
+2. **Relevant Context > Long Context:** Dump only the relevant facts/logs into `user` context; noisy irrelevant text hurts accuracy.
+3. **Explicit Fallback Prevents Hallucination:** Adding *"If the answer is not in the context, say 'I don't know'"* stops confident guessing.
+4. **Assistant Prefill Trick:** You can include synthetic `assistant` turns in `messages` to steer few-shot tone and format reliably.
+
+---
+
+## 💻 Code / Output
+
+- [code/messages_context_demo.py](./code/messages_context_demo.py) — Python script constructing `system` / `user` / `assistant` message payloads and scoring No-Context vs. Context-Grounded responses.
+- [output/persona_context_eval.txt](./output/persona_context_eval.txt) — Verified evaluation report from running `messages_context_demo.py`.
+- [output/day17_visual.png](./output/day17_visual.png) — Visual diagram of message roles and context-grounding improvement.
+- See [notes.md](./notes.md) for message hierarchy and context engineering best practices.
+
+---
+
+## ❓ Doubts
+
+- None for Day 17.
+
+---
+
+## ➡️ Next Day
+
+- **Day 18 (Sunday, 20 Dec 2026):** *Structured prompting: XML & JSON, output formatting & format constraints* — Force JSON output and validate it in code.
