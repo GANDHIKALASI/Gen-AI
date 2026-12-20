@@ -38,3 +38,33 @@ Extract ticket metadata. Return ONLY valid JSON matching the schema. No markdown
 | **1** | Clean JSON `{"sentiment": "Negative", ...}` | `json.loads()` + schema & enum check | ✅ **PASS** |
 | **2** | Markdown-fenced `` ```json { ... } ``` `` | Strips ` ```json ` wrapper → parses & validates | ✅ **PASS (Normalized)** |
 | **3** | Invalid enum (`"priority": "Urgent"`) / missing key | Catches `ValueError` with exact field reason | ❌ **FAIL → Trigger Retry** |
+
+---
+
+## 🔑 Key Points
+
+1. **XML for Inputs, JSON for Outputs:** XML tags (`<context>`, `<rules>`) are easy for LLMs to parse as input boundaries; JSON is best for structured outputs consumed by code.
+2. **Always Strip Markdown Fences:** Even when instructed *"No markdown"*, LLMs often wrap JSON in `` ```json ... ``` `` — handle that defensively in your parser.
+3. **Syntax ≠ Schema Validity:** `json.loads()` only proves valid JSON syntax; you still need schema validation (e.g., Pydantic or custom checks) for required keys, types, and enums.
+4. **Native Structured Outputs:** Modern APIs (`response_format` / `response_schema`) enforce JSON schemas at decoding time via constrained sampling.
+
+---
+
+## 💻 Code / Output
+
+- [code/json_validator.py](./code/json_validator.py) — Python script building an XML-structured prompt, stripping markdown fences, parsing JSON, and validating required keys/enums across 3 test cases.
+- [output/validation_report.txt](./output/validation_report.txt) — Verified validation report from running `json_validator.py`.
+- [output/day18_visual.png](./output/day18_visual.png) — Visual pipeline from XML input → JSON output → Python schema validator.
+- See [notes.md](./notes.md) for XML vs JSON best practices and retry patterns.
+
+---
+
+## ❓ Doubts
+
+- None for Day 18.
+
+---
+
+## ➡️ Next Day
+
+- **Day 19 (Monday, 21 Dec 2026):** *Prompt templates, dynamic variables + prompt chaining* — Build a reusable template + a 2-step chain.
