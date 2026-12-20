@@ -68,3 +68,13 @@ Extract ticket metadata. Return ONLY valid JSON matching the schema. No markdown
 ## ➡️ Next Day
 
 - **Day 19 (Monday, 21 Dec 2026):** *Prompt templates, dynamic variables + prompt chaining* — Build a reusable template + a 2-step chain.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Structured Prompting kya hai?** Jab hum LLM se sirf random English paragraph nahi, balki **exact format** (jaise JSON) mein data chahte hain taaki hamara Python code ya database usko seedha use kar sake.
+- **XML aur JSON ka combo:**
+  - **XML tags (`<instructions>`, `<ticket>`):** Prompt ke andar alag-alag sections ko saaf separate karne ke liye best hain!
+  - **JSON output:** Model se exact keys (`{"sentiment": ..., "priority": ...}`) nikalne ke liye best hai.
+- **Code Validation kyun zaroori hai?** Kabhi-kabhi LLM JSON ke upar `` ```json `` laga deta hai ya galat field value bhej deta hai — isliye Python mein `json.loads()` + schema/enum check lagana mandatory hai (fail ho toh auto-retry!).
