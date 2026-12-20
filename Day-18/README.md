@@ -78,3 +78,23 @@ Extract ticket metadata. Return ONLY valid JSON matching the schema. No markdown
   - **XML tags (`<instructions>`, `<ticket>`):** Prompt ke andar alag-alag sections ko saaf separate karne ke liye best hain!
   - **JSON output:** Model se exact keys (`{"sentiment": ..., "priority": ...}`) nikalne ke liye best hai.
 - **Code Validation kyun zaroori hai?** Kabhi-kabhi LLM JSON ke upar `` ```json `` laga deta hai ya galat field value bhej deta hai — isliye Python mein `json.loads()` + schema/enum check lagana mandatory hai (fail ho toh auto-retry!).
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![StructuredPrompting](https://img.shields.io/badge/Inputs-XML_Tags-F59E0B?style=for-the-badge)
+![JSON](https://img.shields.io/badge/Outputs-Strict_JSON-38BDF8?style=for-the-badge)
+![Validation](https://img.shields.io/badge/Code-Schema_Validated-10B981?style=for-the-badge)
+
+![Day 18 Structured Prompting XML and JSON Visualization](./output/day18_visual.png)
+
+```mermaid
+flowchart LR
+    IN["🏷️ XML-Structured Prompt<br/>&lt;instructions&gt; + &lt;schema&gt; + &lt;ticket&gt;"] --> LLM["🧠 LLM (T=0.0)"]
+    LLM --> RAW["📄 Raw Response"]
+    RAW --> STRIP["🧹 Strip Markdown Fences"]
+    STRIP --> PARSE{"✅ json.loads() +<br/>Schema Valid?"}
+    PARSE -- "Yes" --> APP["🚀 Use in App / DB"]
+    PARSE -- "No" --> RETRY["🔁 Send Error & Retry"]
+```
