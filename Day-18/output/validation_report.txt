@@ -1,0 +1,15 @@
+=== XML-Structured Prompt ===
+<instructions>
+Extract ticket metadata. Return ONLY valid JSON matching the schema. No markdown.
+</instructions>
+<schema>
+{"sentiment": "Positive|Neutral|Negative", "priority": "Low|Medium|High", "category": "billing|bug|feature", "summary": "short string"}
+</schema>
+<ticket>
+App crashed at checkout and charged my card twice!
+</ticket>
+
+=== JSON Validation Results ===
+[PASS] Case 1 (Clean JSON) -> {'sentiment': 'Negative', 'priority': 'High', 'category': 'billing', 'summary': 'Duplicate charge after checkout crash.'}
+[PASS] Case 2 (Markdown-fenced JSON) -> {'sentiment': 'Negative', 'priority': 'High', 'category': 'bug', 'summary': 'Checkout crash reported.'}
+[FAIL] Case 3 (Invalid Enum -> Triggers Retry) -> Invalid priority: 'Urgent' (action: retry with error feedback)
