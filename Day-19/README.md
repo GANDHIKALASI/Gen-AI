@@ -30,3 +30,33 @@
 | :---: | :--- | :--- | :--- |
 | **Step 1: Extract** | `EXTRACT_TEMPLATE` | `{ticket_text}` | Validated JSON: `{"issue": ..., "severity": ..., "eta_hours": ...}` |
 | **Step 2: Draft Reply** | `REPLY_TEMPLATE` | `{customer_name}`, `{issue}`, `{severity}`, `{eta_hours}` | Personalized, empathetic customer email |
+
+---
+
+## 🔑 Key Points
+
+1. **Validate Template Variables Early:** Missing variables should fail fast in Python before wasting an API call.
+2. **Validate Between Chain Steps:** Parse and validate Step 1's JSON output before feeding it into Step 2 — otherwise bad data cascades downstream.
+3. **Chaining Enables Smart Routing:** Run Step 1 (extraction) on a fast/cheap model (`Flash` / `4o-mini`) and Step 2 (nuanced writing) on a stronger model if needed.
+4. **Watch Latency Trade-Off:** Each extra chain step adds 1 network round-trip, so chain only when splitting genuinely improves accuracy or modularity.
+
+---
+
+## 💻 Code / Output
+
+- [code/prompt_chain_demo.py](./code/prompt_chain_demo.py) — Python script implementing a reusable `PromptTemplate` class and executing the 2-step Extract → Draft Reply chain.
+- [output/chain_output.txt](./output/chain_output.txt) — Verified execution trace showing rendered templates, Step 1 JSON, and Step 2 final email.
+- [output/day19_visual.png](./output/day19_visual.png) — Visual diagram of reusable templates and the 2-step prompt chain.
+- See [notes.md](./notes.md) for template safety and chaining patterns.
+
+---
+
+## ❓ Doubts
+
+- None for Day 19.
+
+---
+
+## ➡️ Next Day
+
+- **Day 20 (Tuesday, 22 Dec 2026):** *Chain-of-Thought + reasoning prompts; context engineering; evaluating prompt quality* — Compare CoT vs direct answer on 3 reasoning tasks.
