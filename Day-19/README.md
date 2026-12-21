@@ -60,3 +60,14 @@
 ## ➡️ Next Day
 
 - **Day 20 (Tuesday, 22 Dec 2026):** *Chain-of-Thought + reasoning prompts; context engineering; evaluating prompt quality* — Compare CoT vs direct answer on 3 reasoning tasks.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Prompt Template kya hota hai?** Bilkul ek **reusable form** jisme `{customer_name}`, `{issue}` jaise placeholders hote hain. Baar-baar naya prompt likhne ke bajaye, bas variables fill karo aur prompt ready!
+- **Prompt Chaining kya hai?** Ek bade mushkil kaam ko **2-3 chhote steps** mein todna — jahan **Step 1 ka output**, **Step 2 ka input** ban jaata hai.
+- **Best Example:** Maan lo ek customer complaint aayi:
+  1. **Step 1:** Pehla LLM call ticket se `{issue}` aur `{severity}` JSON mein nikalta hai.
+  2. **Step 2:** Dusra LLM call us `{issue}` aur `{customer_name}` ko template mein daal kar ek polite reply email likhta hai!
+  - Isse errors kam hote hain aur debug karna super easy ho jaata hai!
