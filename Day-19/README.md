@@ -71,3 +71,21 @@
   1. **Step 1:** Pehla LLM call ticket se `{issue}` aur `{severity}` JSON mein nikalta hai.
   2. **Step 2:** Dusra LLM call us `{issue}` aur `{customer_name}` ko template mein daal kar ek polite reply email likhta hai!
   - Isse errors kam hote hain aur debug karna super easy ho jaata hai!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Templates](https://img.shields.io/badge/Prompts-Reusable_Templates-F59E0B?style=for-the-badge)
+![Chaining](https://img.shields.io/badge/Workflow-2_Step_Chaining-38BDF8?style=for-the-badge)
+
+![Day 19 Prompt Templates and Chaining Visualization](./output/day19_visual.png)
+
+```mermaid
+flowchart LR
+    T1["📝 Template 1<br/>{ticket_text}"] --> L1["🧠 Step 1 LLM<br/>Extract Facts"]
+    L1 --> J["📦 Validated JSON<br/>{issue, severity, eta_hours}"]
+    J --> T2["📝 Template 2<br/>{customer_name, issue, eta_hours}"]
+    T2 --> L2["🧠 Step 2 LLM<br/>Draft Customer Email"]
+    L2 --> OUT["✅ Final Ready-to-Send Reply"]
+```
