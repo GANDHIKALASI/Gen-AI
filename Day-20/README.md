@@ -22,6 +22,36 @@
 
 | # | Reasoning Task | Direct Answer (No CoT) | Chain-of-Thought (Step-by-Step) | Winner |
 | :---: | :--- | :--- | :--- | :---: |
-| **1** | **Multi-Step Word Math:** *A store has 23 apples, sells 15, receives 2 crates of 12, then discards 4 spoiled. How many left?* | Often miscalculates mental jump (`28` ❌) | `23 - 15 = 8` → `8 + 24 = 32` → `32 - 4 = 28`? Wait: `8 + 24 - 4 = 28` vs `20` (`23-15+24-4=28`) — traces every op cleanly ✅ | **CoT** |
+| **1** | **Multi-Step Word Math:** *A store has 23 apples, sells 15, receives 2 crates of 12, then discards 4 spoiled. How many left?* | Mental jump miscalculates (`20` ❌) | `23 - 15 = 8` → `8 + 24 = 32` → `32 - 4 = 28` ✅ | **CoT** |
 | **2** | **Logic Ordering:** *Riya is taller than Kabir; Kabir is taller than Dev; Meera is shorter than Dev. Who is 2nd tallest?* | Sometimes guesses `Dev` ❌ | Ranks step-by-step: `Riya > Kabir > Dev > Meera` → 2nd = `Kabir` ✅ | **CoT** |
 | **3** | **Off-by-One Bug Trace:** *`sum(range(1, 5))` vs `sum(range(1, 6))` — what does `for i in range(1, 5): total += i` return?* | Can confuse inclusive upper bound (`15` ❌) | Lists values `[1, 2, 3, 4]` → `1+2+3+4 = 10` ✅ | **CoT** |
+
+---
+
+## 🔑 Key Points
+
+1. **CoT = Working Memory on Paper:** LLMs have fixed compute per token; CoT buys extra compute by writing intermediate steps into the context before committing to the final answer.
+2. **Don't Overuse CoT Everywhere:** Simple classification/extraction doesn't need CoT — it adds output tokens and latency. Use CoT for math, logic, code, and multi-hop reasoning.
+3. **Context Engineering > Prompt Tricks:** Feeding clean, minimal, well-structured context beats clever phrasing every time.
+4. **Measure Every Prompt Change:** Run an eval set (`accuracy`, `format_pass_rate`, `avg_tokens`) so prompt edits don't silently break edge cases.
+
+---
+
+## 💻 Code / Output
+
+- [code/cot_eval_demo.py](./code/cot_eval_demo.py) — Python evaluator comparing Direct Answer vs. Chain-of-Thought across 3 reasoning tasks against ground truth.
+- [output/cot_vs_direct_eval.txt](./output/cot_vs_direct_eval.txt) — Verified accuracy report (`Direct: 1/3` vs `CoT: 3/3`).
+- [output/day20_visual.png](./output/day20_visual.png) — Visual comparison of Direct vs. CoT and the Context Engineering + Eval loop.
+- See [notes.md](./notes.md) for Zero-Shot CoT, Few-Shot CoT, and Context Engineering notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 20.
+
+---
+
+## ➡️ Next Day
+
+- **Day 21 (Wednesday, 23 Dec 2026):** *Prompt injection, jailbreaking, security & defensive strategies* — Try 3 injection attempts on your own app; then defend it.
