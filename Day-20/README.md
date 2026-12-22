@@ -63,3 +63,22 @@
 - **Chain-of-Thought (CoT) kya hai?** Bilkul jaise maths exam mein **"rough work / step-by-step"** likhna! Agar LLM ko seedha final number poochoge, toh woh 1 token mein guess maarega aur galti kar sakta hai. Par jab tum bolte ho *"Step by step soch kar answer do"*, toh woh har step likh kar accurate final answer nikalta hai!
 - **Context Engineering kya hai?** Sirf achhe words likhna kaafi nahi — model ko **sahi system rules + sahi RAG docs + sahi history** dena (bina kachra/noise ke) hi Context Engineering hai.
 - **Prompt Quality Evaluate kaise karein?** Sirf 1 baar chala ke *"Mast chal raha hai"* mat maano — 10–50 test cases pe accuracy, JSON validity, aur token cost check karo!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![CoT](https://img.shields.io/badge/Reasoning-Chain_of_Thought-10B981?style=for-the-badge)
+![ContextEngineering](https://img.shields.io/badge/Design-Context_Engineering-38BDF8?style=for-the-badge)
+![PromptEval](https://img.shields.io/badge/Quality-Prompt_Evals-F59E0B?style=for-the-badge)
+
+![Day 20 Chain of Thought and Context Engineering Visualization](./output/day20_visual.png)
+
+```mermaid
+flowchart LR
+    Q["❓ Reasoning Task"] --> M{"Use CoT?"}
+    M -- "No (Direct)" --> D["⚡ 1-Step Guess<br/>Fast, error-prone on multi-step"]
+    M -- "Yes (Step-by-Step)" --> S1["1️⃣ Step 1"] --> S2["2️⃣ Step 2"] --> S3["3️⃣ Step 3"] --> ANS["🎯 Accurate Final Answer"]
+    D --> EV["📊 Prompt Eval Suite<br/>Accuracy + Format + Cost"]
+    ANS --> EV
+```
