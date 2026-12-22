@@ -68,3 +68,23 @@
   2. **XML Sandboxing:** User text ko `<user_input>` tag mein band karo taaki model samjhe yeh sirf data hai, command nahi!
   3. **Secrets Bahar Rakho:** API keys kabhi prompt mein mat daalo; tools (refund/email/delete) ke liye backend permission check lagao.
   4. **Output Guard:** Response bhejne se pehle check karo ki koi secret key ya PII leak toh nahi ho raha!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Security](https://img.shields.io/badge/GenAI_Security-Prompt_Injection_Defense-EF4444?style=for-the-badge)
+![Guardrails](https://img.shields.io/badge/Defense-4_Layer_Shield-10B981?style=for-the-badge)
+![Section3](https://img.shields.io/badge/Section_3-Prompt_Engineering_Complete-8B5CF6?style=for-the-badge)
+
+![Day 21 Prompt Injection and Defense Visualization](./output/day21_visual.png)
+
+```mermaid
+flowchart LR
+    U["👤 User / External Doc"] --> IG{"🛡️ 1. Input Guard<br/>Override / Leak Pattern?"}
+    IG -- "Flagged" --> BLK["🚫 Block & Log Alert"]
+    IG -- "Clean" --> SB["🏷️ 2. XML Sandboxing<br/>&lt;user_input&gt;...&lt;/user_input&gt;"]
+    SB --> LLM["🧠 3. LLM + Least-Privilege Tools"]
+    LLM --> OG["🧹 4. Output Guard<br/>Redact Secrets / PII"]
+    OG --> SAFE["✅ Safe Response to User"]
+```
