@@ -1,0 +1,26 @@
+=== Day 20: CoT vs. Direct Answer Evaluation (3 Tasks) ===
+
+[1] Multi-Step Word Math
+    Question : A store has 23 apples, sells 15, receives 2 crates of 12, then discards 4 spoiled. How many apples are left?
+    Expected : 28
+    Direct   : 20 -> FAIL
+    CoT Work : Start=23 -> 23-15=8 -> +2*12 (+24)=32 -> 32-4=28
+    CoT Ans  : 28 -> PASS
+
+[2] Logic Ordering Puzzle
+    Question : Riya is taller than Kabir. Kabir is taller than Dev. Meera is shorter than Dev. Who is the 2nd tallest?
+    Expected : Kabir
+    Direct   : Dev -> FAIL
+    CoT Work : Order: Riya > Kabir > Dev > Meera -> 1st=Riya, 2nd=Kabir
+    CoT Ans  : Kabir -> PASS
+
+[3] Python Range Off-by-One Trace
+    Question : What does sum(range(1, 5)) return?
+    Expected : 10
+    Direct   : 10 -> PASS
+    CoT Work : range(1, 5) yields [1, 2, 3, 4] (5 excluded) -> 1+2+3+4=10
+    CoT Ans  : 10 -> PASS
+
+=== Summary ===
+Direct Accuracy : 1/3 (33.3%)
+CoT Accuracy    : 3/3 (100.0%)
