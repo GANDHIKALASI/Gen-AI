@@ -55,3 +55,11 @@
 ## ➡️ Next Day
 
 - **Day 21 (Wednesday, 23 Dec 2026):** *Prompt injection, jailbreaking, security & defensive strategies* — Try 3 injection attempts on your own app; then defend it.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Chain-of-Thought (CoT) kya hai?** Bilkul jaise maths exam mein **"rough work / step-by-step"** likhna! Agar LLM ko seedha final number poochoge, toh woh 1 token mein guess maarega aur galti kar sakta hai. Par jab tum bolte ho *"Step by step soch kar answer do"*, toh woh har step likh kar accurate final answer nikalta hai!
+- **Context Engineering kya hai?** Sirf achhe words likhna kaafi nahi — model ko **sahi system rules + sahi RAG docs + sahi history** dena (bina kachra/noise ke) hi Context Engineering hai.
+- **Prompt Quality Evaluate kaise karein?** Sirf 1 baar chala ke *"Mast chal raha hai"* mat maano — 10–50 test cases pe accuracy, JSON validity, aur token cost check karo!
