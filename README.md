@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **20 / 180** days completed (11.1%) |
+| **Progress** | **21 / 180** days completed (11.7%) |
 
 ---
 
@@ -60,7 +60,7 @@
 | [Day-18](./Day-18/) | 20 Dec 2026 (Sun) | Structured prompting: XML & JSON, output formatting & format constraints | ✅ Done |
 | [Day-19](./Day-19/) | 21 Dec 2026 (Mon) | Prompt templates, dynamic variables + prompt chaining | ✅ Done |
 | [Day-20](./Day-20/) | 22 Dec 2026 (Tue) | Chain-of-Thought + reasoning prompts; context engineering; evaluating prompt quality | ✅ Done |
-| [Day-21](./Day-21/) | 23 Dec 2026 (Wed) | Prompt injection, jailbreaking, security & defensive strategies | ⬜ Pending |
+| [Day-21](./Day-21/) | 23 Dec 2026 (Wed) | Prompt injection, jailbreaking, security & defensive strategies | ✅ Done |
 | [Day-22](./Day-22/) | 24 Dec 2026 (Thu) | Python for GenAI — env setup, virtual environments + Python refresher: variables, types, conditions, loops | ⬜ Pending |
 | [Day-23](./Day-23/) | 25 Dec 2026 (Fri) | Functions, modules, packages + lists, dicts, tuples, sets + Object-oriented Python + exception handling | ⬜ Pending |
 | [Day-24](./Day-24/) | 26 Dec 2026 (Sat) | Working with JSON + Python type hints + Introduction to async/await | ⬜ Pending |
