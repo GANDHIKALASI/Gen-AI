@@ -64,3 +64,11 @@ Created [code/requirements.txt](./code/requirements.txt) with the core GenAI sta
 ## ➡️ Next Day
 
 - **Day 23 (Friday, 25 Dec 2026):** *Functions, modules, packages + lists, dicts, tuples, sets + Object-oriented Python + exception handling* — Refactor a script into modules + Build a small class with error handling.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Virtual Environment (`venv`) kya hota hai?** Socho har project ke liye ek **alag toolbox**! Agar Project A ko `openai v1` chahiye aur Project B ko `v2`, toh dono apas mein takrayenge nahi — `.venv` dono ko bilkul isolated rakhta hai (aur `.venv/` ko `.gitignore` mein rakhte hain taaki GitHub pe upload na ho).
+- **`requirements.txt` kya hai?** Ek shopping list jisme saare libraries likhe hote hain (`openai`, `fastapi`, `streamlit`). Naye laptop pe bas `pip install -r requirements.txt` chalao aur poora setup ready!
+- **Python Refresher:** Variables/Types (`str`, `int`, `float`, `bool`), `if/elif/else` (smart model routing), aur `for`/`while` loops (prompts batch karne aur API retry karne ke liye) har GenAI app ki foundation hain.
