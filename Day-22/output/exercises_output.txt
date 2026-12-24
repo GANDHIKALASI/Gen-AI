@@ -1,0 +1,11 @@
+=== Day 22: 5 Quick Python Exercises for GenAI ===
+[1] Model=gemini-2.5-flash | within_budget=True | est_cost=$0.000180
+[2] Route('low')=gemini-2.5-flash, Route('high')=o3-reasoning
+[3] Batch prompts:
+    1. Explain Tokenization in 2 crisp sentences.
+    2. Explain Embeddings in 2 crisp sentences.
+    3. Explain RAG in 2 crisp sentences.
+[4] Attempt 1 hit 429 rate-limit -> retrying...
+[4] Attempt 2 hit 429 rate-limit -> retrying...
+[4] API call succeeded on attempt 3/3
+[5] Total across 3 turns: input=660, output=240, sum=900
