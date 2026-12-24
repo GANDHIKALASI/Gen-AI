@@ -15,3 +15,21 @@
 - **Why Virtual Environments (`venv`):** Isolates project dependencies (`openai`, `fastapi`, `langchain`) so one project's package upgrade never breaks another project or the system Python.
 - **`requirements.txt`:** A reproducible manifest of all Python packages needed for this GenAI course (`pip install -r requirements.txt`).
 - **Python Refresher for GenAI:** Core data types (`str`, `int`, `float`, `bool`), conditional routing (`if / elif / else`), and `for` / `while` loops for batching prompts and retrying API calls.
+
+---
+
+## 🛠️ What I Built — `requirements.txt` & 5 Quick Python Exercises
+
+### 1. Course `requirements.txt`
+Created [code/requirements.txt](./code/requirements.txt) with the core GenAI stack:
+`python-dotenv`, `openai`, `google-genai`, `anthropic`, `pydantic`, `fastapi`, `uvicorn`, `streamlit`.
+
+### 2. Five GenAI-Flavored Python Exercises (`python_refresher.py`)
+
+| # | Exercise | Python Concept Used | Result |
+| :---: | :--- | :--- | :--- |
+| **1** | **Token Budget Check** | Variables & types (`str`, `int`, `float`, `bool`) | Estimates cost & checks budget ✅ |
+| **2** | **Model Tier Router** | `if / elif / else` conditions | Routes simple → `Flash`, medium → `Sonnet`, complex → `o3` ✅ |
+| **3** | **Prompt Batch Processor** | `for` loop + string formatting | Formats 3 prompts cleanly ✅ |
+| **4** | **API Retry Loop** | `while` loop + counter | Retries transient error and succeeds on attempt 3 ✅ |
+| **5** | **Token Cost Accumulator** | Loop + arithmetic aggregation | Sums total input/output tokens & USD cost ✅ |
