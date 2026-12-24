@@ -72,3 +72,21 @@ Created [code/requirements.txt](./code/requirements.txt) with the core GenAI sta
 - **Virtual Environment (`venv`) kya hota hai?** Socho har project ke liye ek **alag toolbox**! Agar Project A ko `openai v1` chahiye aur Project B ko `v2`, toh dono apas mein takrayenge nahi — `.venv` dono ko bilkul isolated rakhta hai (aur `.venv/` ko `.gitignore` mein rakhte hain taaki GitHub pe upload na ho).
 - **`requirements.txt` kya hai?** Ek shopping list jisme saare libraries likhe hote hain (`openai`, `fastapi`, `streamlit`). Naye laptop pe bas `pip install -r requirements.txt` chalao aur poora setup ready!
 - **Python Refresher:** Variables/Types (`str`, `int`, `float`, `bool`), `if/elif/else` (smart model routing), aur `for`/`while` loops (prompts batch karne aur API retry karne ke liye) har GenAI app ki foundation hain.
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Venv](https://img.shields.io/badge/Env-Isolated_.venv-10B981?style=for-the-badge)
+![Section4](https://img.shields.io/badge/Section_4-Python_FastAPI_Streamlit-8B5CF6?style=for-the-badge)
+
+![Day 22 Python Virtual Env and Refresher Visualization](./output/day22_visual.png)
+
+```mermaid
+flowchart LR
+    SYS["🐍 System Python"] --> VENV["📦 python3 -m venv .venv"]
+    VENV --> ACT["⚡ source .venv/bin/activate"]
+    ACT --> REQ["📄 pip install -r requirements.txt"]
+    REQ --> APP["🚀 GenAI Scripts<br/>(Variables + Conditions + Loops)"]
+```
