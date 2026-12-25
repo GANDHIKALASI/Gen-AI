@@ -16,3 +16,17 @@
 - **Function:** Reusable unit of logic with type hints and a concise docstring.
 - **Module:** Any `.py` file (e.g., `client.py`, `exceptions.py`).
 - **Package:** A directory with `__init__.py` grouping related modules cleanly.
+
+---
+
+## 3. OOP & Custom Exception Handling
+
+- **Class (`LLMClient`):** Keeps `model`, `max_budget_tokens`, `history`, and `usage` together cleanly instead of scattering global variables.
+- **Custom Exceptions:** Inherit from `Exception` (e.g., `class EmptyPromptError(Exception): pass`).
+- **Defensive Pattern:**
+  ```python
+  try:
+      reply = client.ask(prompt)
+  except (EmptyPromptError, BudgetExceededError, UnsupportedModelError) as exc:
+      print(f"[Handled Error] {exc}")
+  ```
