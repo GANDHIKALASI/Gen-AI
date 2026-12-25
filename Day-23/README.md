@@ -68,3 +68,15 @@
 ## ➡️ Next Day
 
 - **Day 24 (Saturday, 26 Dec 2026):** *Working with JSON + Python type hints + Introduction to async/await*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Modules & Packages kya hain?** Ek badi `.py` file mein sab kuch ghusaane ke bajaye, code ko alag files mein baantna (`exceptions.py`, `client.py`, `main.py`) aur `__init__.py` se ek clean package (`genai_pkg`) banana!
+- **4 Collections ka simple use:**
+  - **`list`:** Chat messages ko order mein rakhne ke liye.
+  - **`dict`:** JSON data (`{"role": "user", "content": "hi"}`) aur token stats rakhne ke liye.
+  - **`tuple`:** Fixed data jo change na ho (`(input_tokens, output_tokens)`).
+  - **`set`:** Unique allowed models (`{"gemini-2.5-flash", "gpt-4o-mini"}`) fast check karne ke liye.
+- **OOP + Exception Handling:** `LLMClient` class apna state (budget, history) sambhalti hai, aur agar koi blank prompt bheje ya budget cross kare, toh `try/except` se cleanly error handle ho jaata hai bina app crash hue!
