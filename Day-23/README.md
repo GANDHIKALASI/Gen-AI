@@ -80,3 +80,23 @@
   - **`tuple`:** Fixed data jo change na ho (`(input_tokens, output_tokens)`).
   - **`set`:** Unique allowed models (`{"gemini-2.5-flash", "gpt-4o-mini"}`) fast check karne ke liye.
 - **OOP + Exception Handling:** `LLMClient` class apna state (budget, history) sambhalti hai, aur agar koi blank prompt bheje ya budget cross kare, toh `try/except` se cleanly error handle ho jaata hai bina app crash hue!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![OOP](https://img.shields.io/badge/Python-OOP_%26_Modules-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Collections](https://img.shields.io/badge/Data-list_dict_tuple_set-F59E0B?style=for-the-badge)
+![Exceptions](https://img.shields.io/badge/Safety-Custom_Exceptions-10B981?style=for-the-badge)
+
+![Day 23 Python Modules Collections OOP Visualization](./output/day23_visual.png)
+
+```mermaid
+flowchart LR
+    M["🚀 main.py"] --> PKG["📦 genai_pkg/"]
+    PKG --> C["🧱 client.py (LLMClient)<br/>list + dict + tuple + set"]
+    PKG --> EX["🛡️ exceptions.py<br/>EmptyPrompt / BudgetExceeded"]
+    C -- "Validates & Tracks" --> OK["✅ Reply + Usage Stats"]
+    C -- "Invalid Input / Over Budget" --> EX
+    EX -- "Caught by try/except" --> SAFE["🙏 Graceful Error Message"]
+```
