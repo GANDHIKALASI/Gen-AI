@@ -35,3 +35,36 @@
 | **`dict`** | Yes | Key → Value mapping | Tracks `usage` (`{"calls": ..., "tokens": ...}`) |
 | **`tuple`** | No | Immutable ordered pair | Stores `(input_tokens, output_tokens)` per turn |
 | **`set`** | Yes | Unordered, unique items | Fast `O(1)` validation against `SUPPORTED_MODELS` |
+
+---
+
+## 🔑 Key Points
+
+1. **Separate Concerns Early:** Putting custom exceptions, client state, and CLI/entry-point logic into separate modules keeps AI apps clean as they grow.
+2. **Pick the Right Collection:** Use `set` for fast membership/dedup (`O(1)`), `tuple` for fixed read-only records, `dict` for JSON-like payloads, and `list` for ordered sequences.
+3. **Fail Loudly with Custom Exceptions:** Raising `BudgetExceededError` or `EmptyPromptError` beats returning `None` or crashing with a generic `KeyError`.
+4. **Always Catch Specific Exceptions:** Use `except (EmptyPromptError, BudgetExceededError) as exc:` instead of bare `except Exception:`.
+
+---
+
+## 💻 Code / Output
+
+- [code/genai_pkg/__init__.py](./code/genai_pkg/__init__.py) — Package exports.
+- [code/genai_pkg/exceptions.py](./code/genai_pkg/exceptions.py) — Custom exception hierarchy.
+- [code/genai_pkg/client.py](./code/genai_pkg/client.py) — `LLMClient` OOP class with budget tracking and validation.
+- [code/main.py](./code/main.py) — Entry-point script exercising valid calls and error handling.
+- [output/oop_modules_output.txt](./output/oop_modules_output.txt) — Verified execution output.
+- [output/day23_visual.png](./output/day23_visual.png) — Visual summary of modules, collections, and OOP error handling.
+- See [notes.md](./notes.md) for collection trade-offs and OOP notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 23.
+
+---
+
+## ➡️ Next Day
+
+- **Day 24 (Saturday, 26 Dec 2026):** *Working with JSON + Python type hints + Introduction to async/await*.
