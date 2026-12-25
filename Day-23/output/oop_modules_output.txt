@@ -1,0 +1,11 @@
+=== Day 23: Modular Package + OOP + Exception Handling ===
+[Caught UnsupportedModelError] Model 'unknown-model-x' is not supported. Choose from ['claude-haiku', 'gemini-2.5-flash', 'gpt-4o-mini']
+[Call 1 OK] [gemini-2.5-flash] Processed: Explain Python modules simply
+[Call 2 Handled Error] EmptyPromptError: Prompt cannot be empty.
+[Call 3 OK] [gemini-2.5-flash] Processed: Explain OOP classes in 1 line
+[Call 4 Handled Error] BudgetExceededError: Projected 74 tokens exceeds budget of 45.
+
+=== Final Client State ===
+Usage dict   : {'calls': 2, 'total_tokens': 44}
+Token tuples : [(8, 12), (12, 12)]
+History len  : 4 messages
