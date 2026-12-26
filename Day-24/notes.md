@@ -24,3 +24,12 @@ def summarize(items: list[str], max_items: int = 5) -> dict[str, int]:
 ```
 
 - Python doesn't enforce type hints at runtime by default — **Pydantic & FastAPI** (coming Days 25–27) DO enforce them at runtime!
+
+---
+
+## 3. `async / await` & `asyncio.gather()`
+
+- `async def foo():` defines a **coroutine** (doesn't run until awaited).
+- `await foo()` pauses `foo` while waiting on I/O, letting the event loop run other tasks.
+- `await asyncio.gather(t1(), t2(), t3())` launches multiple I/O tasks concurrently and returns all results in order.
+- **Golden Rule:** Never call blocking `time.sleep()` or `requests.get()` inside `async def`; use `await asyncio.sleep()` or `httpx.AsyncClient`.
