@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **23 / 180** days completed (12.8%) |
+| **Progress** | **24 / 180** days completed (13.3%) |
 
 ---
 
@@ -63,7 +63,7 @@
 | [Day-21](./Day-21/) | 23 Dec 2026 (Wed) | Prompt injection, jailbreaking, security & defensive strategies | ✅ Done |
 | [Day-22](./Day-22/) | 24 Dec 2026 (Thu) | Python for GenAI — env setup, virtual environments + Python refresher: variables, types, conditions, loops | ✅ Done |
 | [Day-23](./Day-23/) | 25 Dec 2026 (Fri) | Functions, modules, packages + lists, dicts, tuples, sets + Object-oriented Python + exception handling | ✅ Done |
-| [Day-24](./Day-24/) | 26 Dec 2026 (Sat) | Working with JSON + Python type hints + Introduction to async/await | ⬜ Pending |
+| [Day-24](./Day-24/) | 26 Dec 2026 (Sat) | Working with JSON + Python type hints + Introduction to async/await | ✅ Done |
 | [Day-25](./Day-25/) | 27 Dec 2026 (Sun) | Introduction to FastAPI + building REST APIs | ⬜ Pending |
 | [Day-26](./Day-26/) | 28 Dec 2026 (Mon) | Request, path & query parameters | ⬜ Pending |
 | [Day-27](./Day-27/) | 29 Dec 2026 (Tue) | Request & response models with Pydantic | ⬜ Pending |
