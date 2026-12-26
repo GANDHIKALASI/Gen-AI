@@ -73,3 +73,24 @@
 - **`async / await` aur `asyncio.gather` ka best example (Restaurant Waiter):**
   - **Sync:** Waiter Table 1 ka order kitchen mein dekar khada rehta hai jab tak khana na ban jaaye, phir Table 2 pe jaata hai (`0.2s + 0.2s + 0.2s = 0.6s`).
   - **Async (`asyncio.gather`):** Waiter 3 tables ke orders ek saath kitchen mein dekar wait karta hai — jab teeno ready hote hain toh ek saath **`~0.2s`** mein kaam khatam! Parallel LLM calls mein yeh **3x–10x speed** deta hai!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![JSON](https://img.shields.io/badge/Data-JSON_%26_Type_Hints-F59E0B?style=for-the-badge)
+![Asyncio](https://img.shields.io/badge/Concurrency-async_%2F_await-38BDF8?style=for-the-badge)
+
+![Day 24 JSON Type Hints and Asyncio Visualization](./output/day24_visual.png)
+
+```mermaid
+flowchart LR
+    CFG["📄 prompts_config.json"] --> LOAD["📖 json.load() + Type Hints"]
+    LOAD --> G["⚡ asyncio.gather()"]
+    G --> T1["🧠 Async Task 1 (0.2s)"]
+    G --> T2["🧠 Async Task 2 (0.2s)"]
+    G --> T3["🧠 Async Task 3 (0.2s)"]
+    T1 --> OUT["💾 json.dump() -> async_results.json (~0.2s total)"]
+    T2 --> OUT
+    T3 --> OUT
+```
