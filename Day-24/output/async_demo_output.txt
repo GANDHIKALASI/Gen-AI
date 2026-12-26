@@ -1,0 +1,5 @@
+=== Day 24: JSON + Type Hints + asyncio.gather() ===
+Loaded tasks       : 3 from prompts_config.json
+Sequential runtime : 0.601s
+Concurrent runtime : 0.200s (3.0x faster)
+Saved JSON output  : async_results.json

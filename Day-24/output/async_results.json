@@ -1,0 +1,27 @@
+{
+  "model": "gemini-2.5-flash",
+  "task_count": 3,
+  "sequential_seconds": 0.601,
+  "concurrent_seconds": 0.2,
+  "speedup": 3.0,
+  "results": [
+    {
+      "id": "summarize_doc",
+      "model": "gemini-2.5-flash",
+      "status": "ok",
+      "output": "Processed (summarize_doc): Summarize the Q4 GenAI architecture review..."
+    },
+    {
+      "id": "extract_entities",
+      "model": "gemini-2.5-flash",
+      "status": "ok",
+      "output": "Processed (extract_entities): Extract company, model, and latency SLA as..."
+    },
+    {
+      "id": "classify_tone",
+      "model": "gemini-2.5-flash",
+      "status": "ok",
+      "output": "Processed (classify_tone): Classify customer feedback tone as Positiv..."
+    }
+  ]
+}
