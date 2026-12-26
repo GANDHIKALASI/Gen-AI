@@ -1,0 +1,17 @@
+{
+  "model": "gemini-2.5-flash",
+  "tasks": [
+    {
+      "id": "summarize_doc",
+      "prompt": "Summarize the Q4 GenAI architecture review in 2 bullets."
+    },
+    {
+      "id": "extract_entities",
+      "prompt": "Extract company, model, and latency SLA as JSON."
+    },
+    {
+      "id": "classify_tone",
+      "prompt": "Classify customer feedback tone as Positive, Neutral, or Negative."
+    }
+  ]
+}
