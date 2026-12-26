@@ -31,3 +31,35 @@
 | :--- | :--- | :---: | :---: |
 | **Sequential (One-by-One)** | `0.20s + 0.20s + 0.20s` | `~0.60s` | `1.0x` |
 | **Concurrent (`asyncio.gather`)** | All 3 awaited together on event loop | `~0.20s` | **`~3.0x faster`** |
+
+---
+
+## 🔑 Key Points
+
+1. **`load/dump` vs `loads/dumps`:** `s` stands for **string** (`loads` = parse JSON string, `dumps` = convert to JSON string); without `s`, they read/write **files**.
+2. **Type Hints Power FastAPI & Pydantic:** Annotating `def route(items: list[str]) -> dict[str, int]:` enables automatic request validation and OpenAPI docs in Day 25+.
+3. **`async/await` Shines on I/O, Not CPU:** LLM API calls, vector DB queries, and HTTP fetches spend 99% of time waiting on the network — `asyncio.gather()` overlaps all that wait time!
+4. **Never Block the Event Loop:** Inside an `async def` function, use `await asyncio.sleep(...)` or `httpx.AsyncClient` — never `time.sleep(...)` or `requests.get(...)`.
+
+---
+
+## 💻 Code / Output
+
+- [code/prompts_config.json](./code/prompts_config.json) — Input JSON config defining typed prompt tasks.
+- [code/async_json_demo.py](./code/async_json_demo.py) — Typed Python script reading JSON, running sequential vs. `asyncio.gather()` tasks, and writing `async_results.json`.
+- [output/async_results.json](./output/async_results.json) — Generated structured JSON output with timing metrics.
+- [output/async_demo_output.txt](./output/async_demo_output.txt) — Verified terminal output comparing sync vs. async runtime.
+- [output/day24_visual.png](./output/day24_visual.png) — Visual timeline comparing sync vs. `asyncio.gather()`.
+- See [notes.md](./notes.md) for JSON, type hints, and `asyncio` cheatsheet.
+
+---
+
+## ❓ Doubts
+
+- None for Day 24.
+
+---
+
+## ➡️ Next Day
+
+- **Day 25 (Sunday, 27 Dec 2026):** *Introduction to FastAPI + building REST APIs*.
