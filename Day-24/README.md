@@ -63,3 +63,13 @@
 ## ➡️ Next Day
 
 - **Day 25 (Sunday, 27 Dec 2026):** *Introduction to FastAPI + building REST APIs*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **JSON (`json.load` / `json.dumps`):** Har LLM API JSON bhejti aur leti hai. `loads/dumps` string ke liye aur `load/dump` file read/write karne ke liye use hota hai!
+- **Type Hints kya hain?** Function ke inputs aur outputs ka data type likhna (`name: str`, `tokens: int`) — isse bugs pehle hi pakad mein aate hain aur kal **FastAPI** automatically isse API validation aur Swagger docs bana dega!
+- **`async / await` aur `asyncio.gather` ka best example (Restaurant Waiter):**
+  - **Sync:** Waiter Table 1 ka order kitchen mein dekar khada rehta hai jab tak khana na ban jaaye, phir Table 2 pe jaata hai (`0.2s + 0.2s + 0.2s = 0.6s`).
+  - **Async (`asyncio.gather`):** Waiter 3 tables ke orders ek saath kitchen mein dekar wait karta hai — jab teeno ready hote hain toh ek saath **`~0.2s`** mein kaam khatam! Parallel LLM calls mein yeh **3x–10x speed** deta hai!
