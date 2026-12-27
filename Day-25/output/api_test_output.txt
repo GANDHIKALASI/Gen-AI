@@ -1,0 +1,4 @@
+=== Day 25: FastAPI 2-Route Verification ===
+Mode: Dry-run route simulation (install fastapi in .venv for live HTTP)
+GET /health -> 200 {"status": "ok", "service": "genai-api"}
+POST /ask   -> 200 {"model": "gemini-2.5-flash", "answer": "[gemini-2.5-flash] Response to: Explain FastAPI in one line", "tokens_est": 18}
