@@ -63,3 +63,14 @@ uvicorn Day-25.code.app:app --reload
 ## ➡️ Next Day
 
 - **Day 26 (Monday, 28 Dec 2026):** *Request, path & query parameters*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **FastAPI kya hai?** Python ka sabse fast aur modern web framework jo tumhare GenAI code ko ek **REST API** mein badal deta hai!
+- **REST API ka simple matlab:** Tumhara Python AI code ek server pe chalta hai, aur frontend (Streamlit, React, ya mobile app) HTTP ke through JSON bhej kar answer le sakta hai.
+- **2 Routes jo har AI service mein hote hain:**
+  1. **`GET /health`:** Check karne ke liye ki server zinda aur ready hai ya nahi (`{"status": "ok"}`).
+  2. **`POST /ask`:** User apna prompt JSON mein bhejta hai aur backend LLM se answer nikal ke JSON wapas bhejta hai.
+- **Bonus Magic:** `uvicorn` se server chalao aur browser mein `/docs` kholo — **automatic Swagger UI** free mein mil jaata hai test karne ke liye!
