@@ -1,0 +1,6 @@
+=== Day 26: FastAPI Path, Query & Body Verification ===
+Mode: Dry-run route simulation (install fastapi in .venv for live /docs)
+GET  /models/gemini-2.5-flash -> 200 {"model_id": "gemini-2.5-flash", "provider": "Google", "context": "1M", "tier": "fast"}
+GET  /prompts?tag=rag&limit=1 -> 200 {"count": 1, "items": [{"id": "p1", "tag": "rag", "text": "Answer using ONLY the provided context."}]}
+POST /models/gemini-2.5-flash/ask?temperature=0.2 -> 200 {"model_id": "gemini-2.5-flash", "temperature": 0.2, "reply": "[gemini-2.5-flash @ T=0.2] Explain RAG"}
+BAD  temperature=9.0 -> 422 ValidationError: temperature must be <= 2.0
