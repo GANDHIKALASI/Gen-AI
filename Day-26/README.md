@@ -57,3 +57,13 @@
 ## ➡️ Next Day
 
 - **Day 27 (Tuesday, 29 Dec 2026):** *Request & response models with Pydantic*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Path vs Query Parameters ka simple fark:**
+  - **Path Parameter (`/models/{model_id}`):** URL ke andar hi fixed hissa hota hai — yeh **required** hai aur batata hai *kaunsa item* chahiye (jaise `gemini-2.5-flash`).
+  - **Query Parameter (`?temperature=0.2&limit=5`):** `?` ke baad aata hai — yeh **optional** filter ya setting hoti hai (agar na bhejo toh default value lag jaati hai).
+  - **Request Body:** `POST` request mein bada JSON data (jaise user ka `prompt`) body mein bhejte hain.
+- **Validation ka faayda:** Agar koi `temperature=50` bheje, toh FastAPI ka `Query(ge=0.0, le=2.0)` usko code tak pahunchne se pehle hi **422 Error** dekar rok deta hai!
