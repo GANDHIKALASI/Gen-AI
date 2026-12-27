@@ -67,3 +67,24 @@
   - **Query Parameter (`?temperature=0.2&limit=5`):** `?` ke baad aata hai — yeh **optional** filter ya setting hoti hai (agar na bhejo toh default value lag jaati hai).
   - **Request Body:** `POST` request mein bada JSON data (jaise user ka `prompt`) body mein bhejte hain.
 - **Validation ka faayda:** Agar koi `temperature=50` bheje, toh FastAPI ka `Query(ge=0.0, le=2.0)` usko code tak pahunchne se pehle hi **422 Error** dekar rok deta hai!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![FastAPI](https://img.shields.io/badge/FastAPI-Path_%26_Query_Params-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Validation](https://img.shields.io/badge/Validation-HTTP_422_Auto-F59E0B?style=for-the-badge)
+
+![Day 26 FastAPI Path and Query Parameters Visualization](./output/day26_visual.png)
+
+```mermaid
+flowchart LR
+    REQ["🌐 HTTP Request<br/>POST /models/gemini-2.5-flash/ask?temperature=0.2"] --> P["📍 Path: model_id"]
+    REQ --> Q["🔎 Query: temperature=0.2"]
+    REQ --> B["📦 JSON Body: {prompt}"]
+    P --> VAL{"🛡️ FastAPI Validation"}
+    Q --> VAL
+    B --> VAL
+    VAL -- "Valid" --> HAND["✅ Route Handler -> 200 JSON"]
+    VAL -- "Out of range / Bad type" --> ERR["❌ Auto 422 Validation Error"]
+```
