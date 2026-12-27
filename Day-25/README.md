@@ -32,3 +32,34 @@
 uvicorn Day-25.code.app:app --reload
 # Open http://127.0.0.1:8000/docs for interactive Swagger UI
 ```
+
+---
+
+## 🔑 Key Points
+
+1. **ASGI + Uvicorn = High Concurrency:** Unlike older WSGI servers (Flask sync), FastAPI runs on ASGI so `async def` routes handle many concurrent LLM calls smoothly.
+2. **Automatic `/docs` (Swagger UI):** Every route, parameter, and JSON model automatically generates live browser-testable documentation.
+3. **`GET` vs `POST`:** Use `GET` for reading status/data (`GET /health`); use `POST` when sending a JSON payload like a prompt (`POST /ask`).
+4. **Always Include `/health`:** Cloud load balancers, Docker, and Kubernetes rely on `GET /health` to verify your AI API is alive.
+
+---
+
+## 💻 Code / Output
+
+- [code/app.py](./code/app.py) — Production-style 2-route FastAPI app (`GET /health`, `POST /ask`).
+- [code/test_routes_dryrun.py](./code/test_routes_dryrun.py) — Route verification test script (uses `TestClient` if FastAPI is installed, or direct handler verification).
+- [output/api_test_output.txt](./output/api_test_output.txt) — Verified test output for both routes.
+- [output/day25_visual.png](./output/day25_visual.png) — Visual architecture of FastAPI + Uvicorn + `/docs`.
+- See [notes.md](./notes.md) for REST API and FastAPI fundamentals.
+
+---
+
+## ❓ Doubts
+
+- None for Day 25.
+
+---
+
+## ➡️ Next Day
+
+- **Day 26 (Monday, 28 Dec 2026):** *Request, path & query parameters*.
