@@ -26,3 +26,34 @@
 | **`GET /models/{model_id}`** | **Path** (`model_id`) | `min_length=2` | `/models/gemini-2.5-flash` |
 | **`GET /prompts`** | **Query** (`tag`, `limit`) | `limit: int = Query(5, ge=1, le=50)` | `/prompts?tag=rag&limit=2` |
 | **`POST /models/{model_id}/ask`** | **Path** + **Query** + **JSON Body** | `temperature: float = Query(0.2, ge=0.0, le=2.0)` | `/models/gemini-2.5-flash/ask?temperature=0.2` + `{"prompt": "..."}` |
+
+---
+
+## 🔑 Key Points
+
+1. **Path = Identity, Query = Options/Filters:** Put required resource IDs in the path (`/models/{id}`); put optional filters, limits, and tuning flags in query params (`?limit=10`).
+2. **Route Order Matters:** Static paths like `/models/list` must be declared **before** `/models/{model_id}`, or FastAPI will match `"list"` as a `model_id`.
+3. **Automatic `422` Validation:** Using `Path()` and `Query()` constraints (`ge`, `le`, `min_length`) prevents invalid numbers like `temperature=99` from ever reaching your LLM logic.
+4. **Interactive `/docs`:** FastAPI Swagger UI automatically renders input boxes for every Path, Query, and JSON Body field.
+
+---
+
+## 💻 Code / Output
+
+- [code/app.py](./code/app.py) — FastAPI app implementing Path, Query, and combined Path + Query + JSON Body routes.
+- [code/test_params_dryrun.py](./code/test_params_dryrun.py) — Verification script testing all 3 routes + validation constraints.
+- [output/params_test_output.txt](./output/params_test_output.txt) — Verified output for valid & invalid parameter cases.
+- [output/day26_visual.png](./output/day26_visual.png) — Visual breakdown of Path vs. Query vs. Request Body.
+- See [notes.md](./notes.md) for parameter comparison and validation notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 26.
+
+---
+
+## ➡️ Next Day
+
+- **Day 27 (Tuesday, 29 Dec 2026):** *Request & response models with Pydantic*.
