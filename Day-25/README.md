@@ -74,3 +74,22 @@ uvicorn Day-25.code.app:app --reload
   1. **`GET /health`:** Check karne ke liye ki server zinda aur ready hai ya nahi (`{"status": "ok"}`).
   2. **`POST /ask`:** User apna prompt JSON mein bhejta hai aur backend LLM se answer nikal ke JSON wapas bhejta hai.
 - **Bonus Magic:** `uvicorn` se server chalao aur browser mein `/docs` kholo — **automatic Swagger UI** free mein mil jaata hai test karne ke liye!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![REST](https://img.shields.io/badge/API-REST_JSON-38BDF8?style=for-the-badge)
+![Swagger](https://img.shields.io/badge/Docs-Swagger_UI_%2Fdocs-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+
+![Day 25 FastAPI and REST APIs Visualization](./output/day25_visual.png)
+
+```mermaid
+flowchart LR
+    CL["🌐 Client / curl / /docs"] --> UV["⚡ Uvicorn ASGI Server"]
+    UV --> RT{"🔀 FastAPI Router"}
+    RT -- "GET /health" --> H["💚 200 OK: {status: ok}"]
+    RT -- "POST /ask (JSON)" --> LLM["🧠 LLM Handler"]
+    LLM --> RES["📩 200 OK: {model, answer, tokens_est}"]
+```
