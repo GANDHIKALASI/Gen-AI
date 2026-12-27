@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **25 / 180** days completed (13.9%) |
+| **Progress** | **26 / 180** days completed (14.4%) |
 
 ---
 
@@ -65,7 +65,7 @@
 | [Day-23](./Day-23/) | 25 Dec 2026 (Fri) | Functions, modules, packages + lists, dicts, tuples, sets + Object-oriented Python + exception handling | ✅ Done |
 | [Day-24](./Day-24/) | 26 Dec 2026 (Sat) | Working with JSON + Python type hints + Introduction to async/await | ✅ Done |
 | [Day-25](./Day-25/) | 27 Dec 2026 (Sun) | Introduction to FastAPI + building REST APIs | ✅ Done |
-| [Day-26](./Day-26/) | 28 Dec 2026 (Mon) | Request, path & query parameters | ⬜ Pending |
+| [Day-26](./Day-26/) | 28 Dec 2026 (Mon) | Request, path & query parameters | ✅ Done |
 | [Day-27](./Day-27/) | 29 Dec 2026 (Tue) | Request & response models with Pydantic | ⬜ Pending |
 | [Day-28](./Day-28/) | 30 Dec 2026 (Wed) | Async endpoints in FastAPI | ⬜ Pending |
 | [Day-29](./Day-29/) | 31 Dec 2026 (Thu) | Environment variables & API key management | ⬜ Pending |
