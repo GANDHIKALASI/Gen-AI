@@ -16,3 +16,26 @@ class ChatRequest(BaseModel):
 - `...` makes the field required.
 - `Field(default, ...)` sets a default value + validation rules.
 - `Literal[...]` restricts strings to an exact allow-list.
+
+---
+
+## 2. Custom Validators (`@field_validator`)
+
+- `Field(min_length=3)` alone would accept `"   "` (3 spaces!).
+- Add `@field_validator("prompt")` to strip whitespace and reject empty prompts:
+  ```python
+  @field_validator("prompt")
+  @classmethod
+  def prompt_must_not_be_blank(cls, value: str) -> str:
+      cleaned = value.strip()
+      if len(cleaned) < 3:
+          raise ValueError("prompt must contain at least 3 non-space characters")
+      return cleaned
+  ```
+
+---
+
+## 3. Why `response_model=ChatResponse` Matters
+
+- Separates **internal backend data** (e.g., `internal_trace_id`, `raw_cost_usd`, `system_prompt`) from **public API output** (`model`, `answer`, `tokens_used`).
+- FastAPI validates and filters the response automatically so sensitive fields never leak.
