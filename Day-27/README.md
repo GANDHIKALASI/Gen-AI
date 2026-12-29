@@ -77,3 +77,21 @@
   - Kya `model` allowed list mein hai? (`Literal[...]`)
 - **Agar kuch galat hua toh?** Request tumhare LLM code tak pahunchti hi nahi — Pydantic turant **422 Validation Error** bhej kar API bill bacha leta hai!
 - **`response_model` ka magic:** Response bhejte waqt `ChatResponse` sirf allowed public fields bhejta hai, aur koi internal/secret field leak nahi hone deta!
+
+---
+
+## 🖼️ Visual Badges, Image & Live Flow
+
+![Pydantic](https://img.shields.io/badge/Validation-Pydantic_v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-response__model-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+
+![Day 27 Pydantic Request and Response Models Visualization](./output/day27_visual.png)
+
+```mermaid
+flowchart LR
+    IN["📩 Raw JSON Body"] --> REQ{"🛡️ ChatRequest (Pydantic)<br/>Field() + Literal + validator"}
+    REQ -- "Invalid" --> E422["❌ HTTP 422 Validation Error<br/>(LLM Not Called!)"]
+    REQ -- "Valid" --> HAND["⚙️ FastAPI /chat Handler"]
+    HAND --> RES["🧹 response_model=ChatResponse<br/>Strips internal fields"]
+    RES --> OUT["✅ Clean 200 JSON"]
+```
