@@ -16,3 +16,21 @@
 - **`Field(...)` Constraints & `Literal`:** Enforcing `min_length`, `max_length`, numeric bounds (`ge`, `le`), and strict model allow-lists (`Literal["gemini-2.5-flash", "claude-sonnet", "gpt-4o-mini"]`).
 - **Custom Validators (`@field_validator`):** Trimming whitespace and rejecting blank/whitespace-only prompts before they reach your LLM logic.
 - **`response_model` Filtering:** Separating `ChatRequest` from `ChatResponse` so internal debug fields or secrets are automatically stripped from API responses.
+
+---
+
+## 🛠️ What I Built — Strict Pydantic Schemas & Invalid Input Tests
+
+### 1. Strict Request & Response Models (`code/schemas.py`)
+- **`ChatRequest`:** `prompt` (`min_length=3, max_length=2000`, non-blank), `model` (`Literal[...]` allow-list), `temperature` (`0.0 <= T <= 2.0`), `max_tokens` (`1 <= N <= 4096`).
+- **`ChatResponse`:** `model`, `answer`, `tokens_used` (only public fields returned via `response_model=ChatResponse`).
+
+### 2. Invalid Input Test Matrix (`test_pydantic_dryrun.py`)
+
+| # | Test Input | Expected Result | Validation Reason |
+| :---: | :--- | :--- | :--- |
+| **1** | Valid `{"prompt": "Explain Pydantic", "temperature": 0.2}` | ✅ **200 PASS** | All constraints satisfied |
+| **2** | Blank prompt `{"prompt": "   "}` | ❌ **422 FAIL** | `@field_validator` rejects whitespace-only prompt |
+| **3** | Bad temp `{"prompt": "Hi", "temperature": 3.5}` | ❌ **422 FAIL** | `temperature` must be `<= 2.0` (and `prompt` too short) |
+| **4** | Unknown model `{"prompt": "Hello", "model": "bad-llm"}` | ❌ **422 FAIL** | Not in allowed `Literal` model list |
+| **5** | Negative tokens `{"prompt": "Hello", "max_tokens": -10}` | ❌ **422 FAIL** | `max_tokens` must be `>= 1` |
