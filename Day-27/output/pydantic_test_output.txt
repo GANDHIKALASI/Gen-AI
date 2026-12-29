@@ -1,0 +1,6 @@
+=== Day 27: Pydantic Validation Tests (schema-mirror-dryrun) ===
+[200 PASS] Case 1 (Valid) -> {"model": "gemini-2.5-flash", "prompt": "Explain Pydantic in 1 line", "temperature": 0.2, "max_tokens": 256}
+[422 FAIL] Case 2 (Blank Prompt) -> prompt must contain between 3 and 2000 non-space characters
+[422 FAIL] Case 3 (Temp > 2.0) -> temperature must be between 0.0 and 2.0
+[422 FAIL] Case 4 (Bad Model) -> model must be one of ['claude-sonnet', 'gemini-2.5-flash', 'gpt-4o-mini']
+[422 FAIL] Case 5 (Negative Tokens) -> max_tokens must be between 1 and 4096
