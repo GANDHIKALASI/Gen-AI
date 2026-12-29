@@ -66,3 +66,14 @@
 ## ➡️ Next Day
 
 - **Day 28 (Wednesday, 30 Dec 2026):** *Async endpoints in FastAPI*.
+
+---
+
+## 🇮🇳 Hinglish Explanation (Easy Samajh)
+
+- **Pydantic kya karta hai?** Bilkul ek **strict security guard** ki tarah! FastAPI mein jab user JSON bhejta hai, toh Pydantic pehle hi check kar leta hai:
+  - Kya `prompt` khali ya bahut chhota toh nahi? (`min_length=3`)
+  - Kya `temperature` `0.0` se `2.0` ke beech hi hai? (`ge=0.0, le=2.0`)
+  - Kya `model` allowed list mein hai? (`Literal[...]`)
+- **Agar kuch galat hua toh?** Request tumhare LLM code tak pahunchti hi nahi — Pydantic turant **422 Validation Error** bhej kar API bill bacha leta hai!
+- **`response_model` ka magic:** Response bhejte waqt `ChatResponse` sirf allowed public fields bhejta hai, aur koi internal/secret field leak nahi hone deta!
