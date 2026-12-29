@@ -34,3 +34,35 @@
 | **3** | Bad temp `{"prompt": "Hi", "temperature": 3.5}` | ❌ **422 FAIL** | `temperature` must be `<= 2.0` (and `prompt` too short) |
 | **4** | Unknown model `{"prompt": "Hello", "model": "bad-llm"}` | ❌ **422 FAIL** | Not in allowed `Literal` model list |
 | **5** | Negative tokens `{"prompt": "Hello", "max_tokens": -10}` | ❌ **422 FAIL** | `max_tokens` must be `>= 1` |
+
+---
+
+## 🔑 Key Points
+
+1. **Validate at the API Boundary:** Never write manual `if "prompt" not in data:` checks — let Pydantic `BaseModel` + `Field()` do it declaratively.
+2. **Always Set `max_length` & `le`:** Bounds like `max_length=2000` and `max_tokens <= 4096` protect your LLM bill from abuse.
+3. **Use `response_model` for Safety:** Even if your handler dict contains `internal_debug_id`, FastAPI's `response_model=ChatResponse` strips any extra fields automatically.
+4. **Reusable Across the GenAI Stack:** The exact same Pydantic models work for FastAPI, LLM Structured Outputs, and Agent tool schemas.
+
+---
+
+## 💻 Code / Output
+
+- [code/schemas.py](./code/schemas.py) — Strict `ChatRequest` and `ChatResponse` Pydantic models with `Field(...)` and `@field_validator`.
+- [code/app.py](./code/app.py) — FastAPI `POST /chat` endpoint wired with `ChatRequest` and `response_model=ChatResponse`.
+- [code/test_pydantic_dryrun.py](./code/test_pydantic_dryrun.py) — Test suite exercising 1 valid + 4 invalid inputs.
+- [output/pydantic_test_output.txt](./output/pydantic_test_output.txt) — Verified validation output.
+- [output/day27_visual.png](./output/day27_visual.png) — Visual diagram of `ChatRequest` gatekeeper and `ChatResponse` filter.
+- See [notes.md](./notes.md) for Pydantic `Field()` and validator notes.
+
+---
+
+## ❓ Doubts
+
+- None for Day 27.
+
+---
+
+## ➡️ Next Day
+
+- **Day 28 (Wednesday, 30 Dec 2026):** *Async endpoints in FastAPI*.
