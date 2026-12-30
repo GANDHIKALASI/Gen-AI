@@ -43,3 +43,34 @@ Built an async FastAPI GenAI service (`Day-28/code/app.py`) with non-blocking en
 | :--- | :---: | :---: | :--- |
 | **Sequential (`await` in loop)** | `~1.00s` | `1.0x` | Each prompt waits for the previous one to finish |
 | **Concurrent (`asyncio.gather`)** | `~0.25s` | `~4.0x` | All 4 coroutines share the event loop concurrently |
+
+---
+
+## 💡 Key Points
+
+- Use `async def` when calling `await`-compatible I/O clients (`httpx.AsyncClient`, `AsyncOpenAI`, async DB pools); use `def` only for legacy blocking libraries so FastAPI runs them in a worker threadpool.
+- `asyncio.gather(*tasks)` is a huge win for GenAI apps: fan out RAG retrieval + guardrail checks + multi-model prompts simultaneously.
+- Blocking the event loop inside `async def` (e.g., `time.sleep()` or `requests.get()`) stalls **all** in-flight requests on that Uvicorn worker.
+- Always set `return_exceptions=False` (or handle exceptions explicitly) in `asyncio.gather()` so partial tool failures are caught cleanly.
+
+---
+
+## 📂 Code / Output
+
+- **Notes:** [notes.md](./notes.md)
+- **Async FastAPI App:** [code/app.py](./code/app.py)
+- **Async Concurrency Test Script:** [code/test_async_api.py](./code/test_async_api.py)
+- **Verified Output Log:** [output/async_api_output.txt](./output/async_api_output.txt)
+- **Visual Diagram:** [output/day28_visual.png](./output/day28_visual.png)
+
+---
+
+## ❓ Doubts / Open Questions
+
+- When deploying with Uvicorn/Gunicorn in production, how many worker processes should I pair with `async def` endpoints vs. `asyncio` concurrency limits (e.g., `asyncio.Semaphore` for rate-limited LLM APIs)?
+
+---
+
+## ➡️ Next Day
+
+- **Day 29 (Thu, 31 Dec 2026):** Environment variables & API key management (`.env`, `python-dotenv`, `pydantic-settings`, and keeping secrets out of Git).
