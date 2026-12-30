@@ -74,3 +74,13 @@ Built an async FastAPI GenAI service (`Day-28/code/app.py`) with non-blocking en
 ## ➡️ Next Day
 
 - **Day 29 (Thu, 31 Dec 2026):** Environment variables & API key management (`.env`, `python-dotenv`, `pydantic-settings`, and keeping secrets out of Git).
+
+---
+
+## 🇮🇳 Hinglish Explanation
+
+Socho ek **chai-stall** par 3 customers aaye hain:
+- **Sync (`def` sequential):** Ek customer ki chai banao, wait karo jab tak wo boil ho rahi hai, phir doosre ki shuru karo. 3 cups = `3 × time`.
+- **Async (`async def` + `await asyncio.gather()`):** Teeno ke liye kettle ek saath chadha do! Jab tak pehli kettle boil ho rahi hai (`await`), doosri aur teesri bhi saath-saath ready ho rahi hain. Teeno cups lagbhag `1 × time` mein ready!
+
+FastAPI mein jab hum LLM API, vector DB, aur web search ko `async def` endpoint ke andar `await asyncio.gather()` se chalate hain, toh server bina ruke hazaaron concurrent requests handle kar sakta hai. Bas ek rule yaad rakho: `async def` ke andar kabhi `time.sleep()` ya `requests.get()` mat chalao, warna poora event loop jam ho jaata hai!
