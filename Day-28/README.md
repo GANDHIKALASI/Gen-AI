@@ -84,3 +84,26 @@ Socho ek **chai-stall** par 3 customers aaye hain:
 - **Async (`async def` + `await asyncio.gather()`):** Teeno ke liye kettle ek saath chadha do! Jab tak pehli kettle boil ho rahi hai (`await`), doosri aur teesri bhi saath-saath ready ho rahi hain. Teeno cups lagbhag `1 × time` mein ready!
 
 FastAPI mein jab hum LLM API, vector DB, aur web search ko `async def` endpoint ke andar `await asyncio.gather()` se chalate hain, toh server bina ruke hazaaron concurrent requests handle kar sakta hai. Bas ek rule yaad rakho: `async def` ke andar kabhi `time.sleep()` ya `requests.get()` mat chalao, warna poora event loop jam ho jaata hai!
+
+---
+
+## 📊 Visual Summary & Live Flow
+
+![Day 28](https://img.shields.io/badge/Day-28-0ea5e9?style=for-the-badge)
+![Topic](https://img.shields.io/badge/Topic-Async_FastAPI-10b981?style=for-the-badge)
+![Concurrency](https://img.shields.io/badge/Concurrency-asyncio.gather-f59e0b?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Done-22c55e?style=for-the-badge)
+
+![Day 28 Async FastAPI Visualization](./output/day28_visual.png)
+
+```mermaid
+flowchart LR
+    C["Client POST /batch-ask"] --> E["FastAPI async def batch_ask()"]
+    E --> G["await asyncio.gather(...)"]
+    G --> L1["Coroutine 1: LLM Call"]
+    G --> L2["Coroutine 2: Vector Search"]
+    G --> L3["Coroutine 3: Guardrail Check"]
+    L1 --> R["Merged JSON Response (~max latency)"]
+    L2 --> R
+    L3 --> R
+```
