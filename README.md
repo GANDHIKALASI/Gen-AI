@@ -8,7 +8,7 @@
 | **Daily Commitment** | 90 mins/day (`30m` Learn + `45m` Build + `15m` Notes) |
 | **Curriculum** | 19 Sections • 15 Hands-On Projects |
 | **Tracker** | `GenAI-180-Day-Plan.xlsx` & [PLAN.md](./PLAN.md) |
-| **Progress** | **27 / 180** days completed (15.0%) |
+| **Progress** | **28 / 180** days completed (15.6%) |
 
 ---
 
@@ -67,7 +67,7 @@
 | [Day-25](./Day-25/) | 27 Dec 2026 (Sun) | Introduction to FastAPI + building REST APIs | ✅ Done |
 | [Day-26](./Day-26/) | 28 Dec 2026 (Mon) | Request, path & query parameters | ✅ Done |
 | [Day-27](./Day-27/) | 29 Dec 2026 (Tue) | Request & response models with Pydantic | ✅ Done |
-| [Day-28](./Day-28/) | 30 Dec 2026 (Wed) | Async endpoints in FastAPI | ⬜ Pending |
+| [Day-28](./Day-28/) | 30 Dec 2026 (Wed) | Async endpoints in FastAPI | ✅ Done |
 | [Day-29](./Day-29/) | 31 Dec 2026 (Thu) | Environment variables & API key management | ⬜ Pending |
 | [Day-30](./Day-30/) | 01 Jan 2027 (Fri) | Error handling & HTTP status codes | ⬜ Pending |
 | [Day-31](./Day-31/) | 02 Jan 2027 (Sat) | Introduction to Streamlit + project setup; components (text, buttons, inputs, select) | ⬜ Pending |
