@@ -1,0 +1,11 @@
+=== Day 28 Async FastAPI Verification (Direct AsyncIO Mode) ===
+
+1) GET /health -> {"status": "ok", "mode": "async", "day": 28}
+
+2) POST /ask-async -> {"execution": "single-async", "result": {"model": "gpt-4o-mini", "prompt": "Explain async endpoints in FastAPI", "reply": "[gpt-4o-mini] Async response for: Explain async endpoints in FastAPI", "latency_s": 0.2003}}
+
+3) POST /batch-ask -> {"execution": "concurrent-asyncio-gather", "count": 4, "total_latency_s": 0.2505, "sample_reply": "[gpt-4o-mini] Async response for: Summarize RAG"}
+
+4) GET /sync-vs-async -> {"calls": 4, "per_call_delay_s": 0.25, "sequential_s": 1.0014, "concurrent_s": 0.2505, "speedup_x": 4.0}
+
+[PASS] Async concurrency verified: ~4.0x speedup with asyncio.gather()!
