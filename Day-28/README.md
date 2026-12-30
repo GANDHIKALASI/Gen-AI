@@ -21,3 +21,25 @@
 - **Avoiding Event-Loop Blocking Inside `async def`:**
   - Never use blocking calls like `time.sleep()`, `requests.get()`, or sync DB drivers inside `async def`—they freeze the entire event loop for all concurrent users.
   - Always use async-native libraries (`asyncio.sleep()`, `httpx.AsyncClient`, `AsyncOpenAI`) or offload unavoidable sync work via `asyncio.to_thread()`.
+
+---
+
+## 🛠️ What I Built
+
+Built an async FastAPI GenAI service (`Day-28/code/app.py`) with non-blocking endpoints and parallel LLM/tool fan-out via `asyncio.gather()`, plus an automated concurrency benchmark & dry-run suite (`Day-28/code/test_async_api.py`).
+
+### Async Endpoints Implemented
+
+| Method | Endpoint | Execution Pattern | Purpose |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/health` | `async def` | Non-blocking service health check |
+| `POST` | `/ask-async` | `async def` + `await` | Single async LLM generation call |
+| `POST` | `/batch-ask` | `async def` + `asyncio.gather()` | Runs multiple prompts concurrently on the event loop |
+| `GET` | `/sync-vs-async` | `def` vs `async def` | Compares sequential vs. parallel I/O latency |
+
+### Concurrency Benchmark (Simulated 0.25s LLM I/O × 4 Prompts)
+
+| Execution Mode | Total Latency | Speedup | Event Loop Behavior |
+| :--- | :---: | :---: | :--- |
+| **Sequential (`await` in loop)** | `~1.00s` | `1.0x` | Each prompt waits for the previous one to finish |
+| **Concurrent (`asyncio.gather`)** | `~0.25s` | `~4.0x` | All 4 coroutines share the event loop concurrently |
