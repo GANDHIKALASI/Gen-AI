@@ -79,3 +79,14 @@ Built a centralized configuration & API key management module (`Day-29/code/conf
 ## ➡️ Next Day
 
 - **Day 30 (Fri, 01 Jan 2027):** Error handling & HTTP status codes (`HTTPException`, custom exception handlers, and clean error schemas in FastAPI).
+
+---
+
+## 🇮🇳 Hinglish Explanation
+
+Socho aapke paas ghar ki **almirah ki chabi** (API key) hai:
+- **Hard-code karna** = chabi ko ghar ke main gate par chipka dena aur photo Instagram (GitHub) par daal dena! Koi bhi use karke aapka bill badha sakta hai.
+- **`.env` file** = chabi ko apne personal locker mein rakhna, aur `.gitignore` us locker par tala laga deta hai taaki Git kabhi use upload na kare.
+- **`env.example`** = ek khali checklist jisme likha hota hai *"yahan OpenAI key aur Gemini key chahiye"* — taaki team ke baaki log apni-apni chabi daal sakein.
+
+Aur `config.py` startup par hi check kar leta hai ki sab chabiyan maujood hain ya nahi — agar koi key missing hai, toh app turant clear error dekar ruk jaata hai!
