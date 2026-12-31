@@ -1,0 +1,19 @@
+=== Day 29 Environment & API Key Management Verification ===
+
+1) Valid .env loaded (masked summary):
+{
+  "app_env": "staging",
+  "openai_api_key": "sk-de***cdef",
+  "gemini_api_key": "AIza-***wxyz",
+  "default_model": "gpt-4o-mini",
+  "request_timeout_s": 45
+}
+
+2) Missing key caught (fail-fast): Missing required environment variable: OPENAI_API_KEY
+
+3) Placeholder key rejected: Environment variable OPENAI_API_KEY still uses a placeholder value.
+
+4) Secret masking edge cases: PASSED
+5) .gitignore protects .env and .env.*: PASSED
+
+[PASS] All Day 29 environment & API key management checks passed!
