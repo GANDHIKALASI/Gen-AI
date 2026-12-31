@@ -90,3 +90,25 @@ Socho aapke paas ghar ki **almirah ki chabi** (API key) hai:
 - **`env.example`** = ek khali checklist jisme likha hota hai *"yahan OpenAI key aur Gemini key chahiye"* — taaki team ke baaki log apni-apni chabi daal sakein.
 
 Aur `config.py` startup par hi check kar leta hai ki sab chabiyan maujood hain ya nahi — agar koi key missing hai, toh app turant clear error dekar ruk jaata hai!
+
+---
+
+## 📊 Visual Summary & Live Flow
+
+![Day 29](https://img.shields.io/badge/Day-29-0ea5e9?style=for-the-badge)
+![Topic](https://img.shields.io/badge/Topic-Env_&_API_Keys-10b981?style=for-the-badge)
+![Security](https://img.shields.io/badge/Security-Fail--Fast_Config-f59e0b?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Done-22c55e?style=for-the-badge)
+
+![Day 29 Environment Variables & API Keys](./output/day29_visual.png)
+
+```mermaid
+flowchart LR
+    E[".env (Local, Git-Ignored)"] --> L["load_dotenv() / Config Loader"]
+    P["Cloud Secret Manager (Prod)"] --> L
+    L --> V{"Required Keys Valid?"}
+    V -- No --> F["Fail Fast: Raise EnvironmentError"]
+    V -- Yes --> S["Typed Settings Object"]
+    S --> A["FastAPI / LLM Client"]
+    S --> M["Masked Logs (sk-de***cdef)"]
+```
