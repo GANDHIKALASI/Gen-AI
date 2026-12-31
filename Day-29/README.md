@@ -47,3 +47,35 @@ Built a centralized configuration & API key management module (`Day-29/code/conf
 | **Placeholder key check** | Rejects `your-api-key-here` placeholder values | ✅ Passed |
 | **Secret masking** | `sk-demo-1234567890abcdef` → `sk-de***cdef` | ✅ Passed |
 | **`.gitignore` guard** | Confirms `.env` and `.env.*` are git-ignored | ✅ Passed |
+
+---
+
+## 💡 Key Points
+
+- Never hard-code API keys in `.py` files, notebooks, or FastAPI defaults — read them from `os.getenv()` or a typed `Settings` object.
+- Always commit `env.example` (with dummy placeholders) and ignore `.env` / `.env.*` in `.gitignore`.
+- Validate required keys at **application startup** (fail-fast) instead of letting requests fail at runtime with cryptic `401 Unauthorized` errors.
+- Mask secrets in logs and health/debug endpoints (`sk-de***cdef`), and rotate any key immediately if it ever touches Git history.
+
+---
+
+## 📂 Code / Output
+
+- **Notes:** [notes.md](./notes.md)
+- **Env Template:** [code/env.example](./code/env.example)
+- **Config Loader:** [code/config.py](./code/config.py)
+- **Verification Script:** [code/test_env_config.py](./code/test_env_config.py)
+- **Verified Output Log:** [output/env_config_output.txt](./output/env_config_output.txt)
+- **Visual Diagram:** [output/day29_visual.png](./output/day29_visual.png)
+
+---
+
+## ❓ Doubts / Open Questions
+
+- In multi-environment deployments (`dev`, `staging`, `prod`), when should I switch from `.env` files to AWS Secrets Manager / GCP Secret Manager + IAM roles?
+
+---
+
+## ➡️ Next Day
+
+- **Day 30 (Fri, 01 Jan 2027):** Error handling & HTTP status codes (`HTTPException`, custom exception handlers, and clean error schemas in FastAPI).
