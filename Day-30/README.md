@@ -40,3 +40,35 @@ Built a GenAI FastAPI service (`Day-30/code/app.py`) backed by custom domain exc
 | **Rate limit exceeded** | `POST /generate` (`simulate="rate_limit"`) | `429 Too Many Requests` | `RATE_LIMIT_EXCEEDED` (+ `Retry-After`) |
 | **Upstream LLM failure** | `POST /generate` (`simulate="upstream_error"`) | `502 Bad Gateway` | `UPSTREAM_LLM_ERROR` |
 | **Upstream LLM timeout** | `POST /generate` (`simulate="timeout"`) | `504 Gateway Timeout` | `LLM_TIMEOUT` |
+
+---
+
+## 💡 Key Points
+
+- Use FastAPI's `status.HTTP_*` constants (`status.HTTP_201_CREATED`, `status.HTTP_429_TOO_MANY_REQUESTS`, `status.HTTP_502_BAD_GATEWAY`) instead of magic integers for readability.
+- Centralize error formatting with `@app.exception_handler(GenAIAPIError)` so every error returns the same predictable schema (`error_code`, `message`, `status_code`, `request_id`).
+- Distinguish **client errors (`4xx`)** (caller must fix input/auth/backoff) from **server/upstream errors (`5xx`)** (caller can safely retry with exponential backoff).
+- Always attach `Retry-After` headers on `429` responses so client SDKs and frontends know when to retry.
+
+---
+
+## 📂 Code / Output
+
+- **Notes:** [notes.md](./notes.md)
+- **Custom Exceptions & Error Envelope:** [code/errors.py](./code/errors.py)
+- **FastAPI App with Error Handlers:** [code/app.py](./code/app.py)
+- **Verification Script:** [code/test_error_handling.py](./code/test_error_handling.py)
+- **Verified Output Log:** [output/error_handling_output.txt](./output/error_handling_output.txt)
+- **Visual Diagram:** [output/day30_visual.png](./output/day30_visual.png)
+
+---
+
+## ❓ Doubts / Open Questions
+
+- Should transient `502` / `504` / `429` upstream LLM errors be retried inside the FastAPI backend (with `tenacity`) or surfaced directly to the client for SSE streaming endpoints?
+
+---
+
+## ➡️ Next Day
+
+- **Day 31 (Sat, 02 Jan 2027):** Introduction to Streamlit + project setup; components (text, buttons, inputs, select).
