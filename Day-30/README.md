@@ -83,3 +83,31 @@ HTTP status codes ko ek **restaurant waiter** ki tarah samjho:
 - **`5xx` (500 / 502 / 504):** Galti **kitchen (server / LLM provider)** ki side se hai — *"Kitchen mein gas khatam ho gayi (502)"* ya *"Dish banne mein bahut time lag raha hai (504)"*.
 
 FastAPI mein `@app.exception_handler` lagane ka matlab hai har error par waiter ek **clean, polite JSON slip** dega — na ki kitchen ke andar ki poori traceback client ke saamne phenk dega!
+
+---
+
+## 📊 Visual Summary & Live Flow
+
+![Day 30](https://img.shields.io/badge/Day-30-0ea5e9?style=for-the-badge)
+![Topic](https://img.shields.io/badge/Topic-Error_Handling_&_HTTP-10b981?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-Exception_Handlers-f59e0b?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Done-22c55e?style=for-the-badge)
+
+![Day 30 Error Handling & HTTP Status Codes](./output/day30_visual.png)
+
+```mermaid
+flowchart LR
+    R["Client Request"] --> A{"Auth & Input Valid?"}
+    A -- "Bad Key" --> E401["401 Unauthorized"]
+    A -- "Bad Input" --> E400["400 / 422 Validation Error"]
+    A -- "Valid" --> L{"Call LLM Provider"}
+    L -- "OK" --> S200["200 OK / 201 Created"]
+    L -- "Rate Limit" --> E429["429 + Retry-After"]
+    L -- "Provider Down" --> E502["502 Bad Gateway"]
+    L -- "Slow Timeout" --> E504["504 Gateway Timeout"]
+    E401 --> H["@app.exception_handler -> Clean JSON Envelope"]
+    E400 --> H
+    E429 --> H
+    E502 --> H
+    E504 --> H
+```
