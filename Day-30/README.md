@@ -72,3 +72,14 @@ Built a GenAI FastAPI service (`Day-30/code/app.py`) backed by custom domain exc
 ## ➡️ Next Day
 
 - **Day 31 (Sat, 02 Jan 2027):** Introduction to Streamlit + project setup; components (text, buttons, inputs, select).
+
+---
+
+## 🇮🇳 Hinglish Explanation
+
+HTTP status codes ko ek **restaurant waiter** ki tarah samjho:
+- **`2xx` (200 / 201):** *"Sir, aapka order ready hai!"* — sab kuch sahi chala.
+- **`4xx` (400 / 401 / 404 / 429):** Galti **customer (client)** ki side se hai — *"Menu mein ye dish nahi hai (404)"*, *"VIP pass galat hai (401)"*, ya *"Itni jaldi-jaldi order mat bhejo, 15 second ruko (429)"*.
+- **`5xx` (500 / 502 / 504):** Galti **kitchen (server / LLM provider)** ki side se hai — *"Kitchen mein gas khatam ho gayi (502)"* ya *"Dish banne mein bahut time lag raha hai (504)"*.
+
+FastAPI mein `@app.exception_handler` lagane ka matlab hai har error par waiter ek **clean, polite JSON slip** dega — na ki kitchen ke andar ki poori traceback client ke saamne phenk dega!
