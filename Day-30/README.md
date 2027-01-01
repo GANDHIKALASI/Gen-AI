@@ -21,3 +21,22 @@
   - Custom domain exceptions (e.g., `RateLimitExceededError`, `UpstreamLLMError`) paired with `@app.exception_handler(...)` enforce a **consistent JSON error envelope** across every endpoint.
 - **Security & Observability:**
   - Never expose raw Python tracebacks, internal file paths, or API keys in error responses — return a clean `error_code` + `message` to clients and log full context internally.
+
+---
+
+## 🛠️ What I Built
+
+Built a GenAI FastAPI service (`Day-30/code/app.py`) backed by custom domain exceptions (`Day-30/code/errors.py`) and global `@app.exception_handler` hooks that return standardized JSON error envelopes and semantic HTTP status codes.
+
+### Endpoints & Status Code Matrix
+
+| Scenario | Route / Trigger | HTTP Status | Error Code / Response |
+| :--- | :--- | :---: | :--- |
+| **Valid completion** | `POST /generate` (`gpt-4o-mini`) | `200 OK` | Returns generated JSON reply |
+| **Save prompt template** | `POST /templates` (new name) | `201 Created` | Returns created template metadata |
+| **Empty/whitespace prompt** | `POST /generate` (`"   "`) | `400 Bad Request` | `INVALID_PROMPT` |
+| **Invalid API token** | `X-API-Key: wrong-token` | `401 Unauthorized` | `UNAUTHORIZED_CLIENT` |
+| **Unknown model** | `POST /generate` (`model="unknown"`) | `404 Not Found` | `MODEL_NOT_FOUND` |
+| **Rate limit exceeded** | `POST /generate` (`simulate="rate_limit"`) | `429 Too Many Requests` | `RATE_LIMIT_EXCEEDED` (+ `Retry-After`) |
+| **Upstream LLM failure** | `POST /generate` (`simulate="upstream_error"`) | `502 Bad Gateway` | `UPSTREAM_LLM_ERROR` |
+| **Upstream LLM timeout** | `POST /generate` (`simulate="timeout"`) | `504 Gateway Timeout` | `LLM_TIMEOUT` |
