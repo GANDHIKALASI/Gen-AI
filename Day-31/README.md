@@ -75,3 +75,12 @@ Built a **GenAI Prompt Playground** in Streamlit (`Day-31/code/app.py`) with sid
 ## ➡️ Next Day
 
 - **Day 32 (Sun, 03 Jan 2027):** Displaying text, images, tables & JSON in Streamlit (building a structured results page for an LLM call).
+
+---
+
+## 🇮🇳 Hinglish Explanation
+
+Streamlit ko aise samjho jaise **React/HTML bina seekhe sirf Python mein UI banana**:
+- Aap sirf `st.title()`, `st.text_area()`, `st.selectbox()`, aur `st.button()` likhte ho, aur Streamlit automatically ek clean web app bana deta hai.
+- Sabse important baat: jab bhi user kisi slider, dropdown, ya button par click karta hai, Streamlit **poora Python script upar se neeche dobara run** karta hai!
+- Isliye `st.button()` sirf click waale rerun par `True` hota hai — aur isi wajah se hum inputs validate karke turant `st.success()` aur `st.json()` dikha sakte hain.
