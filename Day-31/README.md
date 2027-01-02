@@ -25,3 +25,22 @@
   - **Text & Layout:** `st.set_page_config()`, `st.title()`, `st.caption()`, `st.subheader()`, `st.sidebar`.
   - **Inputs & Selection:** `st.text_input()`, `st.text_area()`, `st.selectbox()`, `st.slider()`, `st.number_input()`.
   - **Actions & Feedback:** `st.button()`, `st.warning()`, `st.success()`, `st.json()`.
+
+---
+
+## 🛠️ What I Built
+
+Built a **GenAI Prompt Playground** in Streamlit (`Day-31/code/app.py`) with sidebar model configuration, system/user prompt inputs, a run button, validation warnings, and structured JSON output—plus an automated verification script (`Day-31/code/test_streamlit_app.py`).
+
+### UI Components Used
+
+| Component | Streamlit API | Role in App |
+| :--- | :--- | :--- |
+| **Page Setup** | `st.set_page_config(...)` | Sets browser title, icon, and centered layout |
+| **Header Text** | `st.title()`, `st.caption()` | Displays playground title and subtitle |
+| **Model Select** | `st.sidebar.selectbox()` | Picks between `gpt-4o-mini`, `gemini-2.5-flash`, `claude-3-5-haiku` |
+| **Sampling Slider** | `st.sidebar.slider()` | Sets temperature (`0.0` to `1.0`) |
+| **Max Tokens** | `st.sidebar.number_input()` | Caps output token budget (`64` to `2048`) |
+| **System Role** | `st.text_input()` | Single-line assistant persona input |
+| **User Prompt** | `st.text_area()` | Multi-line prompt editor |
+| **Action Trigger** | `st.button("Generate Response")` | Validates prompt and renders response |
