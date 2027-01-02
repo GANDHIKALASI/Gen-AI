@@ -84,3 +84,26 @@ Streamlit ko aise samjho jaise **React/HTML bina seekhe sirf Python mein UI bana
 - Aap sirf `st.title()`, `st.text_area()`, `st.selectbox()`, aur `st.button()` likhte ho, aur Streamlit automatically ek clean web app bana deta hai.
 - Sabse important baat: jab bhi user kisi slider, dropdown, ya button par click karta hai, Streamlit **poora Python script upar se neeche dobara run** karta hai!
 - Isliye `st.button()` sirf click waale rerun par `True` hota hai — aur isi wajah se hum inputs validate karke turant `st.success()` aur `st.json()` dikha sakte hain.
+
+---
+
+## 📊 Visual Summary & Live Flow
+
+![Day 31](https://img.shields.io/badge/Day-31-0ea5e9?style=for-the-badge)
+![Topic](https://img.shields.io/badge/Topic-Streamlit_Intro-ff4b4b?style=for-the-badge)
+![Widgets](https://img.shields.io/badge/Widgets-Inputs_Select_Button-10b981?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Done-22c55e?style=for-the-badge)
+
+![Day 31 Streamlit Intro & Components](./output/day31_visual.png)
+
+```mermaid
+flowchart LR
+    U["User Interacts with Widget"] --> R["Streamlit Reruns app.py Top-to-Bottom"]
+    R --> S["Read Sidebar (selectbox, slider, number_input)"]
+    S --> I["Read Inputs (text_input, text_area)"]
+    I --> B{"st.button('Generate Response') Clicked?"}
+    B -- No --> W["Wait for User Action"]
+    B -- Yes --> V{"Prompt Non-Empty?"}
+    V -- No --> Warn["st.warning('Enter a prompt')"]
+    V -- Yes --> Out["Render st.success() + st.json()"]
+```
