@@ -44,3 +44,34 @@ Built a **GenAI Prompt Playground** in Streamlit (`Day-31/code/app.py`) with sid
 | **System Role** | `st.text_input()` | Single-line assistant persona input |
 | **User Prompt** | `st.text_area()` | Multi-line prompt editor |
 | **Action Trigger** | `st.button("Generate Response")` | Validates prompt and renders response |
+
+---
+
+## 💡 Key Points
+
+- `st.set_page_config()` **must** be the very first Streamlit command called in `app.py`.
+- Keep pure-Python helper functions (like `build_prompt_response()`) separate from `st.*` calls so they are easy to unit-test and reuse with FastAPI or LangChain.
+- `st.button()` is stateless across reruns (it returns `True` only on the click rerun); persistent chat history requires `st.session_state` (coming on Day 33).
+- Always validate `prompt.strip()` after a button click and show `st.warning()` instead of firing empty LLM requests.
+
+---
+
+## 📂 Code / Output
+
+- **Notes:** [notes.md](./notes.md)
+- **Streamlit Playground App:** [code/app.py](./code/app.py)
+- **Verification Script:** [code/test_streamlit_app.py](./code/test_streamlit_app.py)
+- **Verified Output Log:** [output/streamlit_app_output.txt](./output/streamlit_app_output.txt)
+- **Visual Diagram:** [output/day31_visual.png](./output/day31_visual.png)
+
+---
+
+## ❓ Doubts / Open Questions
+
+- When connecting Streamlit to a FastAPI backend (`httpx.post(...)`), how do we stream tokens smoothly with `st.write_stream()` without blocking the UI?
+
+---
+
+## ➡️ Next Day
+
+- **Day 32 (Sun, 03 Jan 2027):** Displaying text, images, tables & JSON in Streamlit (building a structured results page for an LLM call).
