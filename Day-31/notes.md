@@ -17,3 +17,18 @@ streamlit run Day-31/code/app.py
   2. Each widget returns its latest value from the browser.
   3. Only the changed DOM elements are patched cleanly in the browser.
 - **Important:** `st.set_page_config(...)` must be the **first** Streamlit call in the script.
+
+---
+
+## 2. Core Widgets Cheatsheet (Text, Buttons, Inputs, Select)
+
+| Widget | Example Call | Return Type | GenAI Use Case |
+| :--- | :--- | :--- | :--- |
+| **`st.title`** | `st.title("Prompt Playground")` | `DeltaGenerator` | App heading |
+| **`st.caption`** | `st.caption("Fast GenAI UI")` | `DeltaGenerator` | Subtitles & helper hints |
+| **`st.text_input`** | `st.text_input("System Role", "Helpful tutor")` | `str` | Short single-line inputs / tags |
+| **`st.text_area`** | `st.text_area("Prompt", height=140)` | `str` | Multi-line prompts & context |
+| **`st.selectbox`** | `st.selectbox("Model", ["gpt-4o-mini", "gemini-2.5-flash"])` | `str` | Model / persona picker |
+| **`st.slider`** | `st.slider("Temperature", 0.0, 1.0, 0.3)` | `float` / `int` | Sampling temperature / Top-P |
+| **`st.number_input`** | `st.number_input("Max Tokens", 64, 2048, 512)` | `int` / `float` | Token budget |
+| **`st.button`** | `st.button("Generate", type="primary")` | `bool` | Trigger LLM generation |
